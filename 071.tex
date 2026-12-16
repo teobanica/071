@@ -1,0 +1,1625 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{The Pinzari-Roberts construction and type III factors}
+\author{Banica 2.1 and Codex 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that every subfactor of index $N=(q+q^{-1})^2>4$, with $0<q<1$, comes from a unique action of $SO_3^q$ with the prescribed expectation. The algebra carrying the action is a factor of type ${\rm III}_{q^2}$ and is injective precisely when the original factors are hyperfinite. Minimal actions correspond to Temperley-Lieb subfactors. By inserting quantum permutations in the Wan-Wu construction we obtain such subfactors of the hyperfinite $\mathrm{II}_1$ factor at every index $N\geq27$. We characterize a locally trivial extension by a single projection relation and compute the distance to the subfactor by a commutator. The induced action on the relative commutant of the fixed points determines the Pinzari-Roberts action, whose graph we compute. At the endpoints of the interval of Kruglyak, Rabanovich and Samoilenko the universal algebra of projections has a unique trace, generating the hyperfinite $\mathrm{II}_1$ factor.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+At index $5$ every $\mathrm{II}_1$ subfactor can be obtained from an action of the quantum permutation group of $5$ points \cite{integer}. What can we permute at index $9/2$?
+
+Let us first count the $5$ points. On $\mathbb C^5$ take the scalar product given by the uniform probability measure. If $m$ is multiplication and $e_i$ is the characteristic function of the $i$-th point, we have $m^*e_i=5e_i\otimes e_i$, and so $mm^*=5\,id$.
+
+This way of counting gives precisely the Jones index. Indeed, for a finite index inclusion $A\subset B$ of $\mathrm{II}_1$ factors, use the scalar product $\langle x,y\rangle_A=E_A(y^*x)$ given by the trace preserving expectation $E_A:B\to A$. Then multiplication $m:B\otimes_A B\to B$ satisfies $mm^*=[B:A]\,id$.
+
+Now take $D=M_2(\mathbb C)$ with the state $\psi(x)=r_1x_{11}+r_2x_{22}$, where $r_1,r_2>0$ and $r_1+r_2=1$. For multiplication on $L^2(D,\psi)$ we have
+\[
+ m^*(e_{ij})=\sum_{k=1}^2\frac1{r_k}e_{ik}\otimes e_{kj},\qquad
+ mm^*=\left(\frac1{r_1}+\frac1{r_2}\right)id.
+\]
+Thus our $9/2$ points are $2$ by $2$ matrices with weights $2/3,1/3$ on the diagonal, since $3/2+3=9/2$.
+
+This reciprocal sum already appears in Popa's work \cite{markov}. The idea of using nontracial states to construct fixed point subfactors was suggested in \cite{fuss}. For two weights R\u{a}dulescu \cite{rad} identified the upper factor in the free product construction as a fixed point algebra.
+
+Claudia Pinzari, an early advocate of deformations in subfactor theory, showed with Roberts \cite{pr} how to associate an ergodic action of a deformation of $SU_2$ to any proper finite index subfactor. We want to recover the inclusion itself, together with its expectation, from an action.
+
+For any index $N>4$ we keep $D=M_2(\mathbb C)$ and choose the weights $r_1>r_2$ of $\psi$ so that $1/r_1+1/r_2=N$. Writing $q^2=r_2/r_1$, we obtain
+\[
+ r_1=\frac1{1+q^2},\qquad r_2=\frac{q^2}{1+q^2},\qquad
+ N=(q+q^{-1})^2,\qquad 0<q<1.
+\]
+The role of the quantum permutation group is now played by $G=SO_3^q$, the quantum automorphism group of $(D,\psi)$ \cite{fuss,soltan}. Its canonical right action $\beta:D\to D\otimes L^\infty(G)$ is given by $\beta(x)=U(x\otimes1)U^*$, where $U$ is the fundamental representation of $SU_2^q$.
+
+So far everything depends only on the index. What varies with the subfactor is a left action $\alpha:P\to L^\infty(G)\otimes P$ on a von Neumann algebra $P$. We use normal injective actions and all preduals are separable.
+
+Consider the $2$ by $2$ matrices over $P$ for which applying $\alpha$ to the entries gives the same result as applying $\beta$ to the matrix units. They form the algebra
+\[
+ D\mathbin{\Box}_G P=\{x\in M_2(P)\mid (id\otimes\alpha)x=(\beta\otimes id)x\}.
+\]
+The fixed point algebra $P^G$ embeds via $a\to diag(a,a)$. Since $\beta$ preserves $\psi$, the map $x\to r_1x_{11}+r_2x_{22}$ gives a conditional expectation onto $P^G$.
+
+\begin{introthm}
+For any subfactor $A\subset B$ of index $N=(q+q^{-1})^2$, $0<q<1$, there is an action of $G=SO_3^q$ giving
+\[
+ A=P^G,\qquad B=D\mathbin{\Box}_G P,\qquad E_A=(\psi\otimes id)|_B
+\]
+up to isomorphism of inclusions. Any two such actions are conjugate by an isomorphism intertwining the given identifications of $A\subset B$.
+\end{introthm}
+
+Write $h$ for the Haar state. On the algebra $P$ we have the invariant state
+\[
+ \phi=\tau_A\circ(h\otimes id)\alpha.
+\]
+The main difficulty is to determine the type of $P$. There is no assumption on $A'\cap B$, or on any of the higher relative commutants.
+
+\begin{introthm}
+In Theorem A the centralizer $P_\phi$ is a $\mathrm{II}_1$ factor and $P$ is a factor of type $\mathrm{III}_{q^2}$. In particular
+\[
+ A\simeq R\quad\Longleftrightarrow\quad B\simeq R
+ \quad\Longleftrightarrow\quad P\simeq R_{q^2},
+\]
+where $R$ and $R_{q^2}$ are the hyperfinite factors of the indicated types.
+\end{introthm}
+
+A key problem of Connes, recorded by Jones in \cite{jones}, concerns the possible indices of irreducible subfactors of $R$. In a recent preprint Wan and Wu \cite{ww} obtain every index in $[27,\infty)$ by approximate commuting squares. More generally we would like to characterize the standard invariants occurring in $R$, see Popa \cite{amen,lattice} and \cite{remarks}. The approach via actions of discrete quantum groups in \cite{bern} concerns the Kac case. At a given index above $4$ we can now work on a single Powers factor. The simplest standard invariant gives the following problem about actions. As usual, minimality means faithfulness and $(P^G)'\cap P=\mathbb C$.
+
+\begin{introthm}
+For $0<q<1$ the construction $P^G\subset D\mathbin{\Box}_G P$ gives a bijection between minimal $SO_3^q$ actions whose fixed point algebra is a $\mathrm{II}_1$ factor, up to conjugacy, and $A_\infty$ subfactors of index $(q+q^{-1})^2$, up to isomorphism. It restricts to a bijection between such actions on $R_{q^2}$ and such subfactors of $R$.
+\end{introthm}
+
+For instance, for every integer $m\geq2$ we have
+\[
+ q=\frac1{\sqrt m}\quad\Longrightarrow\quad (q+q^{-1})^2=\frac{(m+1)^2}{m}.
+\]
+Thus the examples of \cite{stars} give minimal actions on $R_{1/m}$ with fixed points $R$. Kitamura \cite{kit} obtained minimal actions on $R_{q^2}$ for integral $N=(q+q^{-1})^2$. The results of Ueda \cite{ueda} and Shlyakhtenko and Ueda \cite{su} concern free product constructions.
+
+There is also a consequence entirely in terms of finite factors. Call $C\subset L$ locally trivial if there are complementary projections $p_1,p_2\in C'\cap L$ such that $x\to p_ix$ maps $C$ isomorphically onto $p_iLp_i$ for both $i$.
+
+\begin{introthm}
+Every $A\subset B$ of index $N>4$ embeds in a locally trivial inclusion $C\subset L$ of $\mathrm{II}_1$ factors, with $B\cap C=A$ and $BC$ linearly spanning $L$. For $s<1/2$ with $s(1-s)=1/N$ we have
+\[
+ \tau_L(p_1)=s,\qquad E(p_1)=1-s,
+\]
+where $E:L\to C$ is an expectation extending $E_A:B\to A$. We can require $L=W^*(B,p_1)$, making this extension unique over $B,p_1$. For $B=R$ we can use the same locally trivial inclusion in $R$ at each index.
+\end{introthm}
+
+The projection $p_1$ measures the distance to $A$. In fact we have
+\[
+ \|[p_1,x]\|_2^2=\frac{2}{N-1}\|x-E_A(x)\|_2^2,\qquad x\in B.
+\]
+The reversal of the weights occurs in Popa's construction for the $A_\infty$ case \cite{popa}. Here it comes from $2$ different uses of the invariant state of a matrix algebra. One gives the conditional expectation, and the other gives the modular group.
+
+There is an application to the interval of Kruglyak, Rabanovich and Samoilenko \cite{krs}. Ozawa \cite{mr} realized the interval by projections in $R$, ``possibly except for the extremities''. At the endpoints we obtain the following result.
+
+\begin{introthm}
+For $n\geq5$, the universal unital $C^*$-algebra generated by $n$ projections with
+\[
+ p_1+\ldots+p_n=\frac{n\pm\sqrt{n^2-4n}}2\,1
+\]
+has a unique tracial state for each choice of sign. Its tracial GNS algebra is $R$.
+\end{introthm}
+
+How much of the standard invariant does the Pinzari-Roberts action remember? The relative commutant $K=A'\cap P$ carries an ergodic action of $G$ and an action of its discrete dual. For $-1<\mu<0$ with $|\mu+\mu^{-1}|=N$, we recover the Pinzari-Roberts action by composing the spectral functor of the $G$-action with a tensor functor $Rep(SU_2^\mu)\to Rep(G)$. Write $M$ for the matrix of the principal graph with even rows and odd columns. Mark the root and retain right module dimensions at all vertices.
+
+\begin{introthm}
+At fixed index $N>4$, the following data determine one another in each row.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}l@{\quad}l@{}}
+\toprule
+Actions & Subfactor data\\
+\midrule
+Both actions on $K$ & Standard invariant\\
+Compact action on $K$ & Rooted weighted principal graph\\
+Action of Pinzari and Roberts & Rooted weighted graph of $MM^t$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each step loses information, already for irreducible finite depth subfactors of $R$.
+\end{introthm}
+
+The construction of Wan and Wu \cite{ww} for $N\geq27$ leaves the principal graph undetermined. We insert the quantum permutation square of \cite{stars} at one vertex of their graph at every step.
+
+\begin{introthm}
+For every real $N\geq27$ there is a subfactor of $R$ of index $N$ with principal graph $A_\infty$. Thus for $0<q<1$ with $(q+q^{-1})^2\geq27$ there is a minimal action of $SO_3^q$ on $R_{q^2}$ with fixed points $R$.
+\end{introthm}
+
+The paper is organized as follows. In Sections 1 and 2 we construct the action, compute the modular group of its invariant state and prove factoriality using the weight zero coefficients of $SO_3^q$. In Sections 3 and 4 we recover the standard invariant, study minimal actions and prove injectivity by approximation through the Jones tower. Sections 5-7 deal with the locally trivial extension, the projection relation and its consequences for traces. In Section 8 we compare the two ergodic actions and give examples at finite depth. In Section 9 we return to the realization problem and prove Theorem G.
+
+\medskip
+
+\noindent{\bf Acknowledgments.} We would like to thank Claude for a very useful referee report.
+
+\section{Weighted matrices and reconstruction}\label{weighted}
+
+In the construction of Wassermann \cite{was} one can start with a compact group acting by conjugation on the matrices. We want to vary the index continuously, keeping the size of the matrices fixed. We use the quantum group $SU_2^q$ of Woronowicz \cite{wor,wor2} with fundamental representation
+\[
+ U=\begin{pmatrix}a&-qb^*\\ b&a^*\end{pmatrix},\qquad
+ ab=qba,\qquad ab^*=qb^*a.
+\]
+The remaining relations are
+\[
+ b^*b=bb^*,\qquad a^*a+b^*b=1,\qquad aa^*+q^2bb^*=1.
+\]
+Thus $SU_2^q$ acts on the right on $D$ by $\beta(x)=U(x\otimes1)U^*$. Put
+\[
+ r_1=\frac1{1+q^2},\qquad r_2=\frac{q^2}{1+q^2},\qquad
+ \psi(x)=r_1x_{11}+r_2x_{22}.
+\]
+The action preserves $\psi$, by the relations above. It factors through $G=SO_3^q$, whose polynomial algebra consists of the even polynomials. We use reduced completions throughout. For the general theory of compact quantum groups we refer to Woronowicz \cite{wor3}. The representation $v$ on $L^2(D,\psi)$ is given in the orthonormal basis $d_{ij}=e_{ij}/\sqrt{r_j}$ by
+\[
+ v_{ij,kl}=\sqrt{r_j/r_l}\,U_{ik}U_{jl}^*.
+\]
+Indeed $\beta(d_{kl})=\sum_{ij}d_{ij}\otimes v_{ij,kl}$. The matrix $(\sqrt{r_j/r_l}\,U_{jl}^*)_{jl}$ is obtained from $U$ by interchanging the basis vectors and changing a sign. Thus $v$ is unitarily equivalent to $U^{\otimes2}$.
+
+Write $v_k$ for the spin $k$ representation, with $v_0=1$ and $v=1\oplus v_1$. We recall that the $v_k$, $k\geq0$, exhaust the irreducibles of $G$. On restriction to the torus $U\to diag(z,\bar z)$ the weights of $v_k$ are $z^{2j}$ for $-k\leq j\leq k$, each once. We have
+\[
+ v_1\otimes v_k=v_{k-1}\oplus v_k\oplus v_{k+1}\qquad(k\geq1)
+\]
+by the usual fusion rules. In particular the dimension of $Fix(v^{\otimes k})$ is the Catalan number $\binom{2k}{k}/(k+1)$.
+
+Let $m_D,\eta_D$ be multiplication and unit. We have
+\[
+ m_D^*(d_{il})=\sum_j r_j^{-1/2}d_{ij}\otimes d_{jl},
+ \qquad m_Dm_D^*=(r_1^{-1}+r_2^{-1})id=N\,id.
+\]
+In what follows, $N$ denotes the Jones index for the trace preserving expectation. We write $Corr(A)$ for the tensor category of $A$-$A$ correspondences. Its objects are right Hilbert $A$-modules with a unital left action of $A$ by adjointable operators. The arrows are the adjointable bimodule maps, the tensor product is $\otimes_A$ and the unit is $A$.
+
+Write $Y=B$ for the right Hilbert $A$-module with scalar product $\langle x,y\rangle_A=E_A(y^*x)$ and the usual left action. Write $m,\eta$ for its multiplication and unit over $A$.
+
+\begin{prop}\label{transport}
+For any $\mathrm{II}_1$ subfactor $A\subset B$ of index $N=(q+q^{-1})^2$ there is a unitary tensor functor
+\[
+ F:Rep(G)\to Corr(A),\qquad F(v,m_D,\eta_D)=(Y,m,\eta).
+\]
+Its restriction to the tensor powers is determined by these data, using the tensor identifications. It takes values in finite projective right modules with normal left action.
+\end{prop}
+\begin{proof}
+Choose a finite right Pimsner-Popa basis $b_1,\ldots,b_l$ of $B$ over $A$ \cite{pp}. We have
+\[
+ x=\sum_c b_c E_A(b_c^*x),\qquad \sum_c b_cb_c^*=N1.
+\]
+We use the term right basis for any finite family satisfying the first identity. One can arrange that $E_A(b_c^*b_d)=\delta_{cd}p_c$ for projections $p_c$, but we do not require this orthogonality. The second sum is independent of the choice of basis by expanding one basis in the other.
+
+The adjoint is $m^*(x)=\sum_c b_c\otimes_A b_c^*x$. Indeed pairing against $y\otimes_A z$ gives $E_A(x^*yz)$ with the indicated order of the scalar product. Right $B$-linearity follows directly from the formula, and left $B$-linearity follows by taking adjoints of the left multiplication identities. We obtain
+\[
+ mm^*=N\,id,\quad \eta^*\eta=id,\quad
+ (m\otimes1)(1\otimes m^*)=m^*m=(1\otimes m)(m^*\otimes1).
+\]
+The same identities hold for $D$. Together with associativity and the unit these are the presentation of the even Temperley-Lieb category used in \cite{generic,fuss}.
+
+To see the diagram normalization directly, identify $d_{ij}$ with $e_i\otimes\bar e_j$. The 2 cups for alternating strings are
+\[
+ \sum_i\sqrt{r_i}\,e_i\otimes\bar e_i,\qquad
+ \sum_i r_i^{-1/2}\bar e_i\otimes e_i .
+\]
+The first is the unit and the adjoint of the second contracts the middle strings in the product. For the bimodules $\,{}_A B_B$ and $\,{}_B B_A$ with their natural scalar products, the corresponding cups have values $1\otimes_B1$ and $\sum_c b_c\otimes_A b_c^*$. The straightening identities follow from the basis formula and its adjoint. The squared norms in both pictures are $1,N$. Multiplying the cups by $N^{1/4},N^{-1/4}$ gives loop value $\sqrt N$ on both sides.
+
+The noncrossing pairings are independent in the matrix picture by the faithful Temperley-Lieb diagram trace at $\sqrt N>2$. They span by the Catalan count, bending strings to pass from fixed vectors to intertwiners. They are generated on the even objects by the unit, multiplication and their adjoints, by successively removing adjacent pairs. Sending them to the corresponding bimodule diagrams therefore gives the functor on powers. Finite sums and ranges of projections give the assertion. Normality follows by writing left multiplication in the coordinates given by the basis.
+\end{proof}
+
+For a nonextremal inclusion the solution $m^*\eta$ need not be standard. The argument uses only the Temperley-Lieb relations above.
+
+On passing to Hilbert spaces we tensor on the right with $L^2(A)$, and use relative tensor product. The bounded columns in a finite module $pL^2(A)^l$ are exactly $pA^l$. Thus we can do all the computations on the modules.
+
+We now reconstruct the action. For a left action $\alpha$ with fixed algebra $A$, and a finite dimensional unitary representation $w$, consider the spectral columns
+\[
+ F_\alpha(w)=\left\{x\in H_w\otimes P\ \bigg|\ 
+       \alpha(x_i)=\sum_j w_{ij}\otimes x_j\right\}.
+\]
+The right scalar product $y^*x=\sum_i y_i^*x_i$ belongs to $A$. The tensor maps take $x\otimes_A y$ to $(x_iy_j)_{ij}$ and are isometric. We need to know that they are onto. In the case at hand this follows from equality of 2 indices.
+
+\begin{lem}\label{coisometry}
+Suppose $A=P^G$ and $B=D\mathbin{\Box}_G P$ are factors of type $\mathrm{II}_1$, with $E_A=(\psi\otimes id)|_B$ and $[B:A]=N$. For any finite right basis of $B$ over $A$ write
+\[
+ j(b_c)=\sum_i d_i\otimes V_{ic},\qquad i\in\{11,12,21,22\},
+\]
+where $j$ denotes the inclusion in $D\otimes P$. Then $VV^*=1$ and $V^*V=(E_A(b_c^*b_d))_{cd}$. All tensor maps of $F_\alpha$ are onto.
+\end{lem}
+\begin{proof}
+The formula for $V^*V$ follows from the scalar product. This matrix is a projection by the basis identity, so $1-VV^*\geq0$. The map
+\[
+ T\longmapsto\sum_{ij}d_i d_j^*\otimes T_{ij}
+\]
+is positive and faithful. Indeed on a matrix $SS^*$ its value is the sum over columns $c$ of $y_cy_c^*$ with $y_c=\sum_i d_i\otimes S_{ic}$. The value at $1$ is $N1$ and the value at $VV^*$ is $j(\sum_c b_cb_c^*)=N1$. This proves the first assertion.
+
+If $Z\in F_\alpha(v\otimes w)$, contraction on the left with each column $V_c$ gives $V_c^* Z\in F_\alpha(w)$ by unitarity, with the $w$-leg understood. We have
+\[
+ Z=\sum_c V_c(V_c^*Z).
+\]
+Iteration and restriction to summands give the result, since every irreducible occurs in a tensor power of $v$.
+\end{proof}
+
+We call $W$ a spectral coisometry for $w$ if its columns belong to $F_\alpha(w)$ and $WW^*=1$. Its initial projection is a matrix over $A$. For any $x\in F_\alpha(w)$ we have $x=W(W^*x)$ with coefficients in $A$, since $W^*x$ is fixed. Ordered products of the columns give spectral coisometries for tensor products. For a summand we apply the adjoint of the inclusion to the rows.
+
+\begin{thm}\label{reconstruct}
+For every subfactor $A\subset B$ of index $(q+q^{-1})^2$ with $0<q<1$, there is a normal action of $SO_3^q$ with fixed algebra $A$ and an isomorphism
+\[
+ j:B\to D\mathbin{\Box}_G P,\qquad j(a)=1\otimes a,\qquad
+ (\psi\otimes id)j(x)=E_A(x)
+\]
+for $a\in A$ and $x\in B$. Its coefficients generate $P$. The action is faithful and the realization is unique over $A\subset B$.
+\end{thm}
+\begin{proof}
+By Neshveyev \cite{nes} the functor of Proposition \ref{transport} is the spectral functor of a continuous action on a unital $C^*$-algebra $P_{\rm red}$ with fixed points $A$. The identification of $Y$ with $F_\alpha(v)$ takes multiplication to multiplication in $D\otimes P_{\rm red}$ and takes the unit to the unit. It preserves the involution as well, since on either side left multiplication by $x$ has adjoint left multiplication by $x^*$. Applying the adjoint of the unit gives the formula for $E_A$.
+
+The proof of Lemma \ref{coisometry} works in $P_{\rm red}$. Thus we have spectral coisometries for every $w$, and their entries span the spectral algebra as a right $A$-module. Complete in the GNS representation of $\phi=\tau_A E_G$, where $E_G=(h\otimes id)\alpha$, and write $P=\pi_\phi(P_{\rm red})''$. On the Haar and state GNS spaces the map
+\[
+ g\otimes x\longmapsto \alpha(x)(g\otimes1)
+\]
+is unitary, by invariance of $\phi$ and the density condition for the continuous action. Conjugating $1\otimes P$ gives the normal extension of $\alpha$. The copy of $A$ is normal. Indeed the matrix coefficients of its left action on spectral vectors are normal, by Proposition \ref{transport} and Haar orthogonality. Explicitly, for two columns $x,y$ of an irreducible $w$ one has
+\[
+ \phi(y_i^* a x_j)=c_{ij}\,\tau_A(y^* a x)
+\]
+with $c_{ij}$ the constants in $h(w_{ik}^*w_{jl})=c_{ij}\delta_{kl}$, and different irreducibles give zero. This proves normality by density. The predual is separable by the countably many finite module descriptions.
+
+Normal Haar averaging now has range $A$. In particular the extended state $\tau_A E_G$ is faithful by faithfulness of the Haar state and injectivity of the action. Each spectral coisometry $W$ still satisfies $WW^*=1$. Any new spectral column would be $W(W^*x)$ with coefficients in $A$, so the spectral spaces are unchanged. This gives the asserted equality for $B$, and the isomorphism is normal since the faithful normal state $\psi\otimes\phi$ restricts to its trace. The coefficients of $j(B)$ generate $P$ by taking ordered products of the columns of $V$. From $(id\otimes\alpha)V=v_{12}V_{13}$ we recover $v_{12}$ by multiplying on the right by $V_{13}^*$. This gives faithfulness.
+
+In any other realization the tensor maps are onto by Lemma \ref{coisometry}. Its spectral functor is therefore determined on powers by $Y,m,\eta$, and hence on all objects by Proposition \ref{transport}. Apply the same duality theorem to the norm closure of the spectral algebra. The isomorphism it gives intertwines the specified copies of $B$ and preserves Haar averaging, hence the states. It extends normally by GNS, and it is unique on the generators.
+\end{proof}
+
+The inclusion $P^G\subset D\mathbin{\Box}_G P$ is of Wassermann type \cite{was}. For free actions of compact quantum groups on unital $C^*$-algebras, De Commer and Yamashita \cite{dy} proved finite index for the corresponding inclusions associated to finite dimensional unitary representations. Here $U$ is a representation of $SU_2^q$ and only its adjoint action is needed on $SO_3^q$.
+
+The right dimension of $F_\alpha(v)$ is $N>4$, whereas $\dim H_v=4$. Thus the rectangular matrix in Lemma \ref{coisometry} is essential. A unitary eigenmatrix of size $4$ would give an orthonormal basis of $4$ columns, as in the tracial construction of \cite{new,integer}.
+
+\section{The modular group and factoriality}\label{modgroup}
+
+We need to distinguish the state on the matrices used in the expectation from the state used to form the centralizer. Put
+\[
+ \psi'(x)=r_2x_{11}+r_1x_{22},\qquad \phi=\tau_A E_G,\qquad C=P_\phi.
+\]
+We have $(id\otimes\phi)j(x)=\tau_B(x)1$ for any $x\in B$. Indeed this matrix is fixed by $\beta$, by invariance of $\phi$ and the equalizer condition. It is scalar by irreducibility of $U$, and applying $\psi$ gives the formula.
+
+\begin{prop}\label{modular}
+Writing $j(x)=(j_{ij}(x))$ for $x\in B$, the modular group of the invariant state satisfies
+\[
+ \sigma_t^\phi(j_{ij}(x))=(r_i/r_j)^{it}j_{ij}(x).
+\]
+In particular it acts by the torus of $SO_3^q$ and has least period $\pi/|\log q|$.
+\end{prop}
+\begin{proof}
+In the larger group $SU_2^q$ consider the left action on $D\otimes P$ given, with the matrix leg first, by
+\[
+ \gamma(T)=U_{12}^*(id\otimes\alpha)(T)U_{12}.
+\]
+Coassociativity follows from $(id\otimes\Delta)U=U_{12}U_{13}$, and the fixed algebra is $j(B)$. This action preserves $\psi'\otimes\phi$. In fact, applying $\phi$ first leaves us with the identity
+\[
+ (\psi'\otimes id)(U^*(x\otimes1)U)=\psi'(x)1
+\]
+for scalar matrices $x$. This follows on matrix units from the relations of Section \ref{weighted}. Thus Haar averaging is a state preserving conditional expectation onto $j(B)$. The restriction of the state is $\tau_B$ by the scalar formula above. Consequently $j(B)$ is in the centralizer of $\psi'\otimes\phi$, as can also be seen by inserting the expectation in either order of a product. The density matrix of $\psi'$ is proportional to the inverse of that of $\psi$, proving the formula.
+
+On polynomial elements the same formula is obtained by restricting the first leg of $\alpha$ to $U=diag(q^{-it},q^{it})$. Indeed it holds on $j(B)$ entry by entry, and the entries generate the spectral algebra. This description uses only the algebraic torus restriction. Both off-diagonal rows occur by $VV^*=1$, proving the period assertion.
+\end{proof}
+
+For $n\in\mathbb Z$ put $P_n=\{x\in P\mid\sigma_t^\phi(x)=q^{2int}x,\ t\in\mathbb R\}$. Thus $P_0=C$. For each even $L$ use a spectral coisometry $W$ for $w=U^{\otimes L}$, in the tensor basis. For a word $i$ of length $L$ let $l(i)$ count the occurrences of $2$. By the torus formula,
+\[
+ W_{ic}\in P_{l(i)-L/2},\qquad \sum_c W_{ic}W_{ic}^*=1.
+\]
+In particular each degree contains such a row.
+
+\begin{lem}\label{shift}
+There is an automorphism $\theta$ of the center $Z(C)$ characterized by
+\[
+ xz=\theta^n(z)x,\qquad z\in Z(C),\quad x\in P_n,
+\]
+for every integer $n$.
+\end{lem}
+\begin{proof}
+Choose a row $x_c$ of degree $n$ as above. Put $\theta_n(z)=\sum_c x_czx_c^*$. For $x\in P_n$ we have $x_c^*x\in C$, hence $\theta_n(z)x=xz$. This characterizes $\theta_n(z)$ by the row identity. Applying the formula to $ax$ for $a\in C$ proves centrality. It also proves multiplicativity, and the adjoint is preserved by construction. Products of rows of degrees $n,m$ form a row of degree $n+m$, so $\theta_{n+m}=\theta_n\theta_m$. Now $\theta_0=id$ and we can take $\theta=\theta_1$.
+\end{proof}
+
+For $z\in Z(C)$, the row identity gives $W(1\otimes z)W^*=diag(\theta^{l(i)-L/2}(z))$. Apply $\alpha$, conjugate by $w^*$ on the matrix leg and apply $h$. On the side containing $W$ one gets $W(1\otimes E_G(z))W^*$. Since $z$ commutes with $A\subset C$, $E_G(z)$ is central in $A$, hence equal to $\phi(z)1$. We have proved
+\[
+ (id\otimes h\otimes id)\left[
+ w_{12}^*\,diag_i\big(\alpha(\theta^{l(i)-L/2}(z))\big)\,w_{12}
+ \right]=\phi(z)1.
+\]
+We will use just one diagonal entry of this equality for each even $L$.
+
+In order to compute the center we need a few Haar integrals. We write $h$ also for the Haar state of $SU_2^q$ and put $x=b^*b$. Recall the formulas of Woronowicz \cite{wor,wor2}, see also Koelink and Verding \cite{kv},
+\[
+ h(x^j)=\frac{1-q^2}{1-q^{2j+2}},\qquad
+ \sigma_t^h(a)=q^{-2it}a,\qquad \sigma_t^h(b)=b.
+\]
+Indeed on the polynomials in $x$ the Haar state has mass $(1-q^2)q^{2m}$ at $q^{2m}$ for $m\geq0$. The modular factors can also be read from the realization where $a$ lowers the basis index $m$ by one with coefficient $\sqrt{1-q^{2m}}$ and $b$ acts by $zq^m$, with $z$ integrated over the circle.
+
+Let $f_k$ be the coefficient of $v_k$ from the unit vector of weight zero to itself. For instance $f_0=1$, $f_1=1-(1+q^2)x$. We write $[j]_{q^2}=(1-q^{2j})/(1-q^2)$.
+
+\begin{lem}\label{ratio}
+The $f_k$ are real orthogonal polynomials in $x$ of degree $k$, normalized by $f_k(0)=1$. We have $h(f_k x^k)\ne0$ and
+\[
+ \frac{h(f_k x^{k+1})}{h(f_k x^k)}=\frac{[k+1]_{q^2}}{1+q^{2k+2}}
+\]
+for every $k\geq0$.
+\end{lem}
+\begin{proof}
+The coefficients are invariant under torus translation on both sides. A word of length $2k$ with both weights zero contains equally many $a,a^*$ and equally many $b,b^*$. Moving the $b,b^*$ past the other letters and reducing adjacent opposite pairs gives a polynomial in $x$ of degree at most $k$. Apply this to $v_k\subset U^{\otimes 2k}$. By Haar orthogonality the first $k+1$ polynomials form a basis up to degree $k$. The counit gives $f_k(0)=1$, so they have real coefficients by uniqueness.
+
+Write $f_k=\sum_{i=0}^k c_i x^i$. Then
+\[
+ H(y)=\sum_{i=0}^k\frac{c_i}{1-q^{2i} y},\qquad
+ h(f_k x^j)=(1-q^2)H(q^{2j+2}).
+\]
+The numerator over the common denominator has degree at most $k$ and vanishes at $q^2,\ldots,q^{2k}$. It is nonzero since $h(f_k x^k)\ne0$ by the degree assertion. Thus for some scalar $c\ne0$ we have
+\[
+ H(y)=c\,\frac{\prod_{i=1}^k(y-q^{2i})}{\prod_{i=0}^k(1-q^{2i} y)}.
+\]
+Taking the ratio of the values at $q^{2k+4},q^{2k+2}$ gives the formula.
+\end{proof}
+
+For the first column of $U^{\otimes L}$ write $w_i=U_{i_1 1}\ldots U_{i_L 1}$. These are words in $a,b$. For a scalar indeterminate $t$ set
+\[
+ D_L(x,t)=\sum_{|i|=L} t^{l(i)} q^{2L-2l(i)} w_i w_i^* .
+\]
+The power of $q$ comes from moving $w_i^*$ to the right in a Haar integral. In fact the KMS identity gives
+\[
+ h(w_i^* y w_i)=q^{2L-2l(i)}h(yw_iw_i^*)
+\]
+for any $y$. Prefixing the words by $a$ or $b$ and using $ax=q^2xa$ gives the recursion
+\[
+ D_0(x,t)=1,\qquad
+ D_{L+1}(x,t)=q^2(1-q^2x)D_L(q^2x,t)+txD_L(x,t).
+\]
+The $2$ highest coefficients suffice for our purposes.
+
+\begin{prop}\label{roots}
+For $k\geq1$ let $L$ be the smallest even integer with $L\geq k$. Up to a nonzero constant the polynomial $h(f_k D_L(x,t))$ is
+\[
+ \prod_{j=2}^{k+1}(t-q^{2j})
+ \begin{cases}
+  1&\text{for $k$ even},\\
+  t+q^2&\text{for $k$ odd}.
+ \end{cases}
+\]
+In particular all its roots have modulus strictly less than $1$.
+\end{prop}
+\begin{proof}
+Denote the coefficient of $x^k$ in $D_k$ by $d_k$ and that of $x^{k-1}$ by $e_k$, with $d_0=1$ and $e_0=0$. The recursion gives
+\[
+ d_{k+1}=(t-q^{2k+4})d_k,\qquad
+ e_{k+1}=q^{2k+2}d_k+(t-q^{2k+2})e_k.
+\]
+Thus $d_k$ is the product in the statement and $e_{k+1}=q^2[k+1]_{q^2} d_k$. For $L=k$ only the leading coefficient survives. For $L=k+1$, divide the integral by $h(f_k x^k)$ and use Lemma \ref{ratio}. The result is
+\[
+ d_k\left(q^2[k+1]_{q^2}+(t-q^{2k+4})\frac{[k+1]_{q^2}}{1+q^{2k+2}}\right)
+ =d_k\frac{[k+1]_{q^2}}{1+q^{2k+2}}(t+q^2).
+\]
+This proves both assertions.
+\end{proof}
+
+
+The torus occurs here on just one side of the action. An element of $C$ has weight zero on that side. To extract its component of spin $k$ we can nevertheless use a polynomial invariant on both sides.
+
+\begin{lem}\label{coefficient}
+Let $E_k$ be the normal projection of $P$ onto its spin $k$ spectral space. For $y\in C$ and a polynomial $g$ we have
+\[
+ E_k\big((h(\,\cdot\,g(x))\otimes id)\alpha(y)\big)=h(f_k g(x))E_k(y).
+\]
+In addition $E_k$ maps $C$ into $C$.
+\end{lem}
+\begin{proof}
+The projection is the slice of $\alpha$ by the normal functional which on the coefficients of $v_k$ is the counit and is zero on all other spins. It exists by orthogonality and commutes with every slice map by coassociativity. In particular it commutes with the modular group, first on the spectral algebra and then by normality. On a column $y_i$ of spin $k$ the weight zero component is the row $y_0$. Its image under $\alpha$ is $\sum_j (v_k)_{0j}\otimes y_j$. The integral against $g$ annihilates all terms except $j=0$ by right torus invariance. Applying this to $E_k(y)$ proves the claim.
+\end{proof}
+
+We can now establish the factoriality assertion without any minimality assumption on the action.
+
+\begin{thm}\label{factor}
+For the action associated to any $A\subset B$ of index $(q+q^{-1})^2$ with $0<q<1$, the centralizer $C=P_\phi$ is a $\mathrm{II}_1$ factor. The algebra $P$ is a factor of type $\mathrm{III}_{q^2}$.
+\end{thm}
+\begin{proof}
+Fix $k\geq1$ and choose $L$ as in Proposition \ref{roots}. For $z\in Z(C)$, use the diagonal entry corresponding to the word $1\ldots1$ in the Haar averaging identity following Lemma \ref{shift}. This gives
+\[
+ \sum_{|i|=L}(h\otimes id)\big((w_i^*\otimes1)
+ \alpha(\theta^{l(i)-L/2}(z))(w_i\otimes1)\big)=\phi(z)1.
+\]
+Move $w_i^*$ to the right by the KMS formula. Each $w_iw_i^*$ is a polynomial in $x$, by the same prefix recursion as before. Applying $E_k$ and Lemma \ref{coefficient} gives
+\[
+ \sum_{|i|=L}q^{2L-2l(i)}h(f_k w_iw_i^*)\,
+      E_k(\theta^{l(i)-L/2}(z))=0 .
+\]
+Equivalently, writing $p(t)=h(f_k D_L(x,t))$, we have
+\[
+ E_k\big(p(\theta)\theta^{-L/2}(z)\big)=0.
+\]
+This identity uses no commutation of $E_k$ with $\theta$. In fact $\theta$ is only defined on the center. For $|\lambda|<1$ the operator $\theta-\lambda$ on that center has inverse $\sum_{n\geq0}\lambda^n\theta^{-n-1}$ in operator norm. By Proposition \ref{roots}, $p(\theta)$ is invertible. Therefore $E_k$ vanishes on $Z(C)$.
+
+All nonconstant components having vanished, Peter-Weyl uniqueness gives $z=E_G(z)=\phi(z)1$. The algebra $C$ is finite with trace $\phi|_C$, and contains the diffuse factor $A$. Also $Z(P)\subset Z(C)$ since the modular group fixes the center pointwise. Finally the modular operator has spectrum $\{0\}\cup q^{2\mathbb Z}$ by periodicity and the rows in every degree. For a faithful normal state with factorial centralizer this is the $S$-invariant of the factor by Connes \cite{type}. Thus $P$ has the asserted type.
+\end{proof}
+
+For the example $N=9/2$ we have $q^2=1/2$. The first $2$ nontrivial spins use the same tensor square. The polynomials, up to scalar multiples, are
+\[
+ (t-1/4)(t+1/2),\qquad (t-1/4)(t-1/8).
+\]
+At $q=1$ the proof stops working, as it should. For the inclusion $A\subset A\otimes M_2(\mathbb C)$ at index $4$, the translation action on $A\overline\otimes L^\infty(SO_3)$ realizes the inclusion and has diffuse center. Indeed evaluation at the identity on the continuous equivariant functions gives the matrix algebra over $A$.
+
+\section{The standard invariant and minimal actions}
+
+We return to the original Jones tower $A=B_0\subset B=B_1\subset B_2\subset\ldots$ and write $Y_r=B^{\otimes_A r}$ with $Y_0=A$, and $w_r=v^{\otimes r}$. From now on identify $F=F_\alpha$ with the functor of Proposition \ref{transport}. Consider the rectangular spaces
+\[
+ \mathcal R(r,s)=Hom_{A-A}(Y_r,Y_s).
+\]
+Together with composition, adjoint, tensor product, multiplication and unit, these give the standard invariant. We recall why. Taking right module endomorphisms gives $B_{2r}=End_{-A}(Y_r)$ by the iterated basic construction. In particular $A'\cap B_{2r}=\mathcal R(r,r)$. Bending strings uses $m^*\eta$ and its adjoint, or the 2 alternating cups before rescaling in Proposition \ref{transport}. Thus $Hom_{A-A}(A,Y_r)$ gives the positive boxes with $r$ pairs of boundary points. To pass to the opposite shading one cuts at an interval of the other color and imposes commutation with $B$ at the cut. In module coordinates these are the equations for left and right $B$-linearity, using $m$ on the outside factors. Equivalently one uses the range of $N^{-1}m^*m$ for each tensor product over the algebra object $Y$. This is the rectangular description of the planar algebra, see Jones \cite{plan}, Jones and Penneys \cite{jp} and \cite{new,remarks}. We retain both closures, also for nonextremal inclusions.
+
+Put $K=A'\cap P$. This carries an ergodic action by restriction. We also need the operation of moving an element of $K$ past a spectral column. For a representation $w$ choose a spectral coisometry $W$ and put
+\[
+ \gamma_w(c)=W(1\otimes c)W^*,\qquad c\in K.
+\]
+The initial projection of $W$ is over $A$. Thus $\gamma_w$ is a unital $*$-homomorphism characterized by $\gamma_w(c)x=xc$ for all columns $x\in F(w)$. This characterization implies independence of the choice of $W$ and commutation of the entries with $A$, by using the columns $ax$. Applying the formula to products of columns gives the dual action, in the order dictated by moving $c$ past the last column first. These are the $2$ actions of the categorical duality of Neshveyev and Yamashita \cite{ny}.
+
+\begin{thm}\label{rect}
+The standard invariant of $A\subset B$ determines $K$ with its compact and dual actions, and conversely. In fact $\mathcal R(r,s)$ is identified with the space of matrices $T$ over $K$, from the $w_r$ leg to the $w_s$ leg, satisfying
+\[
+ (id\otimes\alpha)T=(w_s)_{12} T_{13} (w_r)_{12}^*.
+\]
+Composition and adjoint are the usual ones. Tensoring on the right by an identity appends an ordinary matrix identity. Tensoring on the left by the identity of $Y_l$ applies $\gamma_{w_l}$ to each entry, with the new matrix leg placed first.
+\end{thm}
+\begin{proof}
+Choose spectral coisometries $W_r$ on the tensor powers by taking ordered products of columns. In these coordinates a right module map is a rectangular matrix $S$ over $A$ cut down on both sides by the initial projections. Send it to
+\[
+ T=W_s S W_r^* .
+\]
+This gives precisely the covariance equation over $P$, since in the opposite direction $W_s^*T W_r$ is fixed. In particular for $s=r$ the full covariance algebra over $P$, denoted by $E_{w_r}$, is $B_{2r}$. Left multiplication by $a\in A$ becomes $1\otimes a$ in these coordinates. This proves the assertion about $K$ and also gives composition and adjoint.
+
+On products $x_i y_j$ of spectral entries, a matrix on the first column acts by ordinary left multiplication. For a matrix on the second column use
+\[
+ x_i c=\sum_p\gamma_{w_l}(c)_{ip}x_p,\qquad x\in F(w_l).
+\]
+These are the 2 tensor formulas. The matrices of $m,\eta$ are $m_D,\eta_D$ with scalar entries by construction. Thus all the indicated operations are known.
+
+Conversely, for each $w$ the spectral columns of $K$ are $Hom_{A-A}(A,F(w))$, by evaluation at $1$. These spaces, their scalar products, the maps on intertwiners and the products of columns are all given by the rectangles, passing to subobjects for $w$. They determine the compact action by spectral duality \cite{nes,prd} and completion in the unique invariant state. For clarity, if $y$ is a central column for $u$, tensor its map $A\to F(u)$ on the left by $id_{F(w)}$. In the spectral coordinates the resulting matrix has entries $\gamma_w(y_j)_{ip}$. To read such a matrix from central columns one bends the input strings by the conjugate cup for $w$, using the functor on that cup. The result is a central column for $w\otimes u\otimes\bar w$. More explicitly, writing $R=\sum_{p,l}R_{pl}e_p\otimes\bar e_l$ for the cup of $w\otimes\bar w$, its entries are $\sum_p\gamma_w(y_j)_{ip}R_{pl}$. The scalar matrix $(R_{pl})$ is invertible by the conjugate equations. Hence the entries of $\gamma_w$ on all spectral generators are recovered. Normality gives the claim on $K$.
+\end{proof}
+
+In the last argument the cup is necessary. A list of multiplicities only tells us how many central columns there are. The position of a new string relative to such a column also matters, as we will see in the finite group example below.
+
+The distinction between irreducibility and minimality can be read on the first few tensor powers of $v$. Indeed, if $K=A'\cap P$, the multiplicity of the trivial representation in $K$ is $1$, and that of spin $1$ is $\dim(A'\cap B)-1$. For an irreducible inclusion the decomposition
+\[
+ v^{\otimes2}=2\cdot1\oplus3v_1\oplus v_2
+\]
+shows that the multiplicity of spin $2$ in $K$ is $\dim(A'\cap B_2)-2$. Minimality asks for the vanishing of every positive spin. We first test this for the action already constructed.
+
+\begin{prop}\label{tl}
+For the action of Theorem \ref{reconstruct} the following conditions are equivalent.
+\begin{enumerate}
+\item The action is minimal.
+\item The functor $F:Rep(G)\to Corr(A)$ is fully faithful.
+\item The principal graph of $A\subset B$ is $A_\infty$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+Faithfulness was proved above. The condition $K=\mathbb C$ gives full faithfulness by Theorem \ref{rect}. Conversely full faithfulness gives only the trivial columns in $K$, since the central columns are $Hom_{A-A}(A,F(w))$. Thus the first $2$ conditions agree. The functor embeds the Temperley-Lieb diagrams, by the conjugate equations and simplicity of the unit. Full faithfulness says that these span the whole rectangular category. Equivalently all positive box dimensions are the Catalan numbers. This is precisely the $A_\infty$ case at $N>4$, by the path description of the higher relative commutants and the Temperley-Lieb subalgebra \cite{jones,plan}.
+\end{proof}
+
+The tracial case of the following construction appears in \cite{generic}. We give the argument with the two weights, including the computation of the index from minimality.
+
+\begin{thm}\label{minconverse}
+If $SO_3^q$ acts minimally on $P$ with $A=P^G$ a $\mathrm{II}_1$ factor, then
+\[
+ A\subset B=D\mathbin{\Box}_G P
+\]
+is an $A_\infty$ subfactor of index $(q+q^{-1})^2$, with trace preserving expectation $\psi\otimes id$. This construction and Theorem \ref{reconstruct} are inverse on isomorphism classes.
+\end{thm}
+\begin{proof}
+For each irreducible $w$ occurring in the action take the projection onto the closed span of the ranges of all its columns in a faithful normal representation of $P$. It belongs to $B(H_w)\otimes P$, being the supremum of the supports of $xx^*$ for these columns. It commutes with $1\otimes A$ by left multiplication, so is a scalar matrix by minimality. By covariance of the supports it intertwines $w$ with itself, hence is $1$.
+
+Products of 2 families of columns with full support have full support on the tensor product. Indeed, a vector orthogonal to the ranges of all products is annihilated first by the adjoint of the first column followed by the adjoint of the second, for every choice of columns. Full support for the second family and then for the first gives zero. Compressing to any irreducible summand preserves full support there. Some nontrivial spin occurs by faithfulness, and its tensor square contains spin $1$. Thus we have full support for $v=1\oplus v_1$.
+
+Now $A'\cap B\subset D\otimes(A'\cap P)$, so $A'\cap B=D^G=\mathbb C$. The expectation $E=(\psi\otimes id)|_B$ has finite probabilistic index. Indeed for any positive $2$ by $2$ operator matrix $T$ we have
+\[
+ T\leq(r_1^{-1}+r_2^{-1})\,1\otimes(\psi\otimes id)(T).
+\]
+To see this write $T=S^*S$ and apply weighted Cauchy-Schwarz to the sum of the $2$ columns of $S$ acting on the components of a vector. It follows from Frank and Kirchberg \cite{fk} that $B$ is finite, hence a $\mathrm{II}_1$ factor. Irreducibility gives uniqueness of the normal expectation, since the density of $\tau_A E$ with respect to the trace commutes with $A$. Thus $E$ preserves the trace and the Jones index is finite by Pimsner and Popa \cite{pp}.
+
+Take a finite right basis of $B$ over $A$. The projection $VV^*$ of Lemma \ref{coisometry} is now $1$ by full support, since these columns span $F_\alpha(v)$. Applying the positive map of that lemma gives
+\[
+ [B:A]1=\sum_c j(b_c)j(b_c)^*=N1.
+\]
+We can therefore apply Theorem \ref{reconstruct} and Proposition \ref{tl}. Conjugacy of actions gives isomorphism of inclusions. The reverse implication follows from uniqueness in Theorem \ref{reconstruct}.
+\end{proof}
+
+The following example illustrates the distinction between an action on a factor and a minimal action. It also explains why the two matrix states in Section \ref{modgroup} occur in different places.
+
+\begin{prop}\label{jonesexample}
+For the Jones inclusion $W^*(e_2,e_3,\ldots)\subset W^*(e_1,e_2,\ldots)$ of index $N=(q+q^{-1})^2>4$, the action in Theorem \ref{reconstruct} is the product action on
+\[
+ P=\overline{\bigotimes}_{j=1}^\infty (M_2(\mathbb C),\psi')\simeq R_{q^2}.
+\]
+The relative commutant $K=(P^G)'\cap P$ is equivariantly isomorphic to the von Neumann algebra of the standard Podle\'s sphere $SU_2^q/\mathbb T$. In particular the action is not minimal.
+\end{prop}
+\begin{proof}
+Number the sites from the right, adding new sites on the left. On a string of $l$ sites let $U^{\otimes l}$ be the product of the copies of $U$ in order from left to right, with a common quantum group leg. With this leg written last use the action
+\[
+ x\longmapsto (U^{\otimes l})^*(x\otimes1)U^{\otimes l}.
+\]
+Flipping the group leg to the front gives our left action. The added leftmost copy cancels on $1\otimes x$, and applying $\psi'$ successively from the left gives invariance of the product state as in the proof of Proposition \ref{modular}. Thus the action extends normally and factors through $G=SO_3^q$.
+
+By the Poisson boundary computation of Izumi \cite{izumi}, in the left action convention of Izumi, Neshveyev and Tuset \cite{int}, we have
+\[
+ (P^G)'\cap P\simeq L^\infty(SU_2^q/\mathbb T).
+\]
+By ergodicity on the quotient we have $Z(P^G)=K^G=\mathbb C$. Each integer spin occurs once in $K$, since its torus fixed space has dimension one.
+
+At $l$ sites the fixed algebra is $End(U^{\otimes l})$. It is generated by the adjacent copies of the projection $f$ onto the vector
+\[
+ \frac{e_1\otimes e_2-qe_2\otimes e_1}{\sqrt{1+q^2}}.
+\]
+Indeed this vector is invariant. Bending the inputs gives $End(U^{\otimes l})\simeq Fix(v^{\otimes l})$, so the Temperley-Lieb description of Section \ref{weighted} applies also for odd $l$. The finite fixed algebras have weakly dense union in the fixed algebra by Haar averaging. The product density is scalar on each torus weight space, so its restriction to the fixed algebra is tracial. The algebras have unbounded dimension, and hence $P^G$ is a hyperfinite $\mathrm{II}_1$ factor.
+
+Add one site on the right, with the old sites now numbered $2,3,\ldots$. By the formula for $\gamma$ in Proposition \ref{modular}, the fixed algebra on the enlarged product is $D\mathbin{\Box}_G P$ after putting the new matrix leg first. Denoting by $e_j$ the copy of $f$ on the sites $j+1,j$ in this order, we therefore obtain
+\[
+ A=W^*(e_2,e_3,\ldots)\ \subset\ B=W^*(e_1,e_2,\ldots).
+\]
+At the two ends of the string we have
+\[
+ (\psi'\otimes id)(f)=(id\otimes\psi)(f)=\frac{q^2}{(1+q^2)^2}\,1=\frac1N\,1 .
+\]
+The first identity gives the Markov trace when adding sites on the left. On the right the expectation $E_A$ uses $\psi$. It preserves the trace because slicing an equalizer element by the old product state gives a scalar matrix, as in Section \ref{modgroup}. In particular $E_A(e_1)=1/N$. Together with the matrix inequality in the proof of Theorem \ref{minconverse} this gives index $N$ by \cite{pp}. Uniqueness in Theorem \ref{reconstruct} now identifies the action.
+\end{proof}
+
+Since $v=1\oplus v_1$, the multiplicity computation gives $\dim(A'\cap B)=2$. The action obtained in Section \ref{halfline} on the same Powers factor for $N\geq27$ has $K=\mathbb C$.
+
+For the hyperfinite problem we must still determine when the factor carrying the action is injective. This is where the small ordinary dimensions of the representations of $SO_3^q$ are useful.
+
+\section{Approximation by the Jones tower}\label{approximation}
+
+We want to pass from the hyperfiniteness of $A$ to that of $P$. For this purpose we will approximate the identity of $P$ by maps going through the factors
+\[
+ A=B_0\subset B=B_1\subset B_2\subset\ldots
+\]
+of the original Jones tower. We use the even levels, and keep track of the level needed to approximate the coefficients of a given spin.
+
+Write $\mathcal L_n$ for the span of the coefficients of $v_0,\ldots,v_n$ in $Pol(G)$, and $P_{\leq k}$ for the sum of the spectral spaces in $P$ up to spin $k$. With $h$ the Haar state, each $c\in\mathcal L_n$ of $2$-norm $1$ gives a state and a normal unital completely positive map
+\[
+ f_c(y)=h(c^*yc),\qquad T_c(x)=(f_c\otimes id)\alpha(x).
+\]
+The map preserves $\phi$ by invariance. We first explain the role of the tower.
+
+\begin{prop}\label{towerfactor}
+For $c\in\mathcal L_n$ with $h(c^*c)=1$, the map $T_c$ factors through $B_{2n+2}$ and also through $M_{2n+1}(B_{2n})$ by normal unital completely positive $A$-bimodule maps.
+\end{prop}
+
+\begin{proof}
+Put $w=v^{\otimes(n+1)}\simeq U^{\otimes(2n+2)}$. The spin $k$ representation occurs $2k+1$ times in $U^{\otimes(2k+2)}$, by the fusion rules. Indeed, the paths of length $2k+2$ on the half-line from $0$ to $2k$ have just one down step, which can occur anywhere after the first step. Since $U^{\otimes 2}$ contains the trivial representation, $w$ contains at least $\dim H_{v_k}$ copies of $v_k$ for every $k\leq n$. Thus, by writing each coefficient matrix as a sum of rank one matrices, we have
+\[
+ c=\eta^*w\xi
+\]
+for some columns $\xi,\eta\in H_w$.
+
+Let $J$ denote Haar averaging for the action $X\to w_{12}^*(id\otimes\alpha)(X)w_{12}$ on $B(H_w)\otimes P$, with the matrix leg written first. Its range is $E_{w}$, identified above with $B_{2n+2}$. Direct multiplication gives
+\[
+ T_c(x)=(\xi^*\otimes1)J(\eta\eta^*\otimes x)(\xi\otimes1).
+\]
+To normalize the two maps, write $J(\eta\eta^*\otimes1)=d\otimes1$, and let $p$ be the support of $d$. For $0\leq x\leq1$ the middle term is bounded by $d\otimes1$. Thus, suppressing the tensor units and taking the inverse on $p$, the maps
+\[
+ x\to d^{-1/2}J(\eta\eta^*\otimes x)d^{-1/2}+(1-p)\otimes E_G(x),
+ \qquad y\to \xi^*d^{1/2}yd^{1/2}\xi
+\]
+have the required composition. Both are unital since $\xi^*d\xi=h(c^*c)=1$. The maps are $A$-bimodular since $1\otimes A$ is fixed. For the other assertion take $2n+1$ copies of $v^{\otimes n}$ as $w$. Again every required spin occurs at least as many times as its dimension. The covariance algebra is now $M_{2n+1}(B_{2n})$, with diagonal $A$.
+\end{proof}
+
+We now choose $c$ using the characters of $SU_2^q$. Write $\chi_j$ for the character of spin $j/2$, so that $\chi=\chi_1=a+a^*$ and $\chi^2=1+\chi_2$. We use the Haar state on $SU_2^q$ as well, with the same notation $h$.
+
+\begin{thm}\label{towerapprox}
+There are unit vectors $c_n\in\mathcal L_n$ for the Haar scalar product such that
+\[
+ \|T_{c_n}(x)-x\|_{2,\phi}\leq
+ 4k^2\sin^2\left(\frac{\pi}{2n+3}\right)\|x\|_{2,\phi}
+\]
+for every $x\in P_{\leq k}$. In particular the identity on $P$ is the pointwise strong limit of these maps through the Jones tower.
+\end{thm}
+
+\begin{proof}
+The characters are orthonormal, and multiplication by $\chi$ is the adjacency matrix of the half-line in this basis. Restricted to the span of $\chi_0,\chi_2,\ldots,\chi_{2n}$ it takes values in the span of $\chi_1,\chi_3,\ldots,\chi_{2n+1}$. These two spaces give the two colors of the path on $2n+2$ vertices. Taking the even part of its Perron-Frobenius eigenvector and normalizing, we obtain
+\[
+ c_n=\frac{2}{\sqrt{2n+3}}\sum_{j=0}^n
+ \sin\left(\frac{(2j+1)\pi}{2n+3}\right)\chi_{2j},
+ \qquad \|\chi c_n\|_2=2\cos\left(\frac{\pi}{2n+3}\right).
+\]
+Set $\zeta=c_n$ in the Haar space and $\epsilon=2\sin(\pi/(2n+3))$. With $e_i$ an orthonormal basis for $v$ we have
+\[
+ \sum_{i=1}^4\|(v-1)(e_i\otimes\zeta)\|^2
+ =2(4-f_{c_n}(\chi^2))=2\epsilon^2,
+\]
+by unitarity and the character formula for $v$. Thus the map $e\to(v-1)(e\otimes\zeta)$ has norm at most $\sqrt2\epsilon$, and this bound holds with extra identity legs. Telescoping the product of $k$ copies of $v$ and restricting to $v_k$ gives
+\[
+ \|(v_k-1)(e\otimes\zeta)\|\leq \sqrt2 k\epsilon
+\]
+for every unit vector $e$ in the representation space of $v_k$.
+
+We claim that $S_k=(id\otimes f_{c_n})v_k$ is diagonal with real entries in a weight basis. Indeed the automorphisms $a\to a$, $b\to zb$ with $z\in\mathbb T$ preserve $h$ and fix $\chi$, hence all the $\chi_j$. On $U$ they act by conjugation by $diag(1,z)$. On the top spin in $U^{\otimes 2k}$ the weights are simple, giving diagonality. This top space has a real orthonormal weight basis, being the common kernel of the adjacent contractions with the real invariant vector of $U^{\otimes 2}$. Finally, conjugating scalars and fixing $a,b$ gives a conjugate-linear Hopf $*$-automorphism. It preserves the Haar state up to complex conjugation by uniqueness and fixes $c_n$. This proves the claim.
+
+Taking the square of the preceding norm estimate we now obtain
+\[
+ 0\leq 1-S_k\leq k^2\epsilon^2\,1.
+\]
+On each spectral column the map $T_{c_n}$ multiplies the rows by the corresponding diagonal entries. The different spins and weights are orthogonal in $L^2(P,\phi)$ by invariance and Schur orthogonality. This gives the stated bound. The maps are contractions in $2$-norm by the Schwarz inequality and preservation of $\phi$. Spectral density gives convergence on all of $P$ in this norm, hence strongly by uniform boundedness on each element and faithfulness of $\phi$.
+\end{proof}
+
+In fact the characters give the exact optimum for the first nontrivial spin. We can allow any state with the same bound on its Fourier support.
+
+\begin{prop}\label{towerrate}
+The maximum of $f(\chi_2)$ over states on $Pol(G)$ vanishing on the coefficients of $v_j$ for $j>2n$ is
+\[
+ 3-4\sin^2\left(\frac{\pi}{2n+3}\right),
+\]
+attained at $f_{c_n}$. Thus the order $n^{-2}$ for approximation of the counit on spin $1$ is optimal among these states.
+\end{prop}
+
+\begin{proof}
+Put $y=\chi^2$ and let $\mu$ be its Haar law. The polynomials $p_j(y)=\chi_{2j}$ are orthonormal of degree $j$, by fusion and character orthogonality. We have
+\[
+ p_j(4\cos^2 t)=\frac{\sin((2j+1)t)}{\sin t}
+\]
+by the character recursion. The support of $\mu$ is $[0,4]$, since multiplication by $\chi$ on the characters is the adjacency matrix of the half-line with cyclic vector $\chi_0$.
+
+For any polynomial $p$ the support condition on $f$ gives
+\[
+ f(p(y))=\int p(y)g(y)\,d\mu(y),\qquad
+ g(y)=\sum_{j=0}^{2n} f(\chi_{2j})p_j(y).
+\]
+Since $f$ is positive on squares, polynomial approximation of continuous functions gives $g\geq0$ on $[0,4]$.
+
+Use the $n+1$ zeros $y_i$ of $p_{n+1}$ as quadrature nodes and let $l_i$ be their Lagrange polynomials. For every polynomial $p$ of degree at most $2n+1$ we have
+\[
+ \int p\,d\mu=\sum_i w_i p(y_i),\qquad w_i=\int l_i^2\,d\mu>0.
+\]
+Indeed division by $p_{n+1}$ gives a quotient of degree at most $n$, hence the integral of the remainder equals that of $p$. Interpolating the remainder gives the formula with weights $\int l_i\,d\mu$, and applying it to $l_i^2$ gives the stated weights.
+
+Apply the formula to $g$ and $yg$. Since $f(1)=1$, we obtain
+\[
+ 1+f(\chi_2)=\sum_i w_i g(y_i)y_i
+ \leq\max_i y_i=4\cos^2\left(\frac{\pi}{2n+3}\right).
+\]
+For $c\in\mathcal L_n$ with $h(c^*c)=1$, the state $f_c$ has the required support by fusion. Equality for $c_n$ follows from the value of $\|\chi c_n\|_2$ above. In fact equality forces $g$ to vanish at the other $n$ nodes. These zeros are double by positivity, so $g$ is uniquely determined by normalization.
+\end{proof}
+
+We can now read off hyperfiniteness on either side of the construction.
+
+\begin{cor}\label{towerinjective}
+The algebras $A$ and $P$ are injective simultaneously. In the separable case $A\simeq R$ if and only if $P$ is the hyperfinite factor of type $\mathrm{III}_{q^2}$.
+\end{cor}
+
+\begin{proof}
+If $A$ is injective, so are the even tower algebras, being corners of matrix algebras over $A$. In a faithful normal representation $P\subset B(K)$, extend the first map of each factorization to a unital completely positive map on $B(K)$ by injectivity. A pointwise ultraweak cluster point of the resulting compositions is a conditional expectation onto $P$, by Theorem \ref{towerapprox}. Conversely Haar averaging is a conditional expectation onto $A$. Also $A$ is expected in $B$, and $B$ is expected in $B_2$, a matrix corner over $A$. Thus $A$ and $B$ are injective simultaneously. The final assertion follows from the type computation and the classification of Connes \cite{connes}.
+\end{proof}
+
+In the $A_\infty$ case the bound in Proposition \ref{towerrate} has a meaning independent of the particular approximation we used. Consider a normal unital completely positive $A$-bimodule map $T:P\to P$. We look at its effect on the $3$ rows of a spin $1$ column. The sum of the diagonal entries of the matrix on these rows is $3$ for the identity. How close can we get to $3$ when we pass through a given level of the tower?
+
+\begin{lem}\label{positive}
+For a minimal action as in Theorem \ref{minconverse}, every such $T$ has a unique state $f$ on $Pol(G)$ satisfying
+\[
+ T(x)=(f\otimes id)\alpha(x)
+\]
+on the spectral algebra. On columns of spin $k$ it acts by the matrix $S_k(T)=(id\otimes f)v_k$ on the rows.
+\end{lem}
+\begin{proof}
+First $\phi T=\phi$. Indeed any normal $A$-central state on $P$ is determined by its values on the spectral columns. On each row of $F(v_k)$ it defines a central functional, bounded for the Hilbert space norm since the state restricts to $\tau_A$ and
+\[
+ x_i^*x_i\leq\sum_j x_j^*x_j\in A.
+\]
+There are no central vectors for $k>0$ by full faithfulness. Here a central vector of the Hilbert completion is automatically a bounded column, since its right vector functional on the factor $A$ is tracial. This proves the assertion, applied to $\phi T$.
+
+Thus $T$ acts contractively on $L^2(P,\phi)$. As an $A$-bimodule this space is the orthogonal sum over $k$ of $2k+1$ copies of the completion of $F(v_k)$, using the individual rows with the normalization from Haar orthogonality. Each row has a positive scalar multiple of the module norm after taking $\tau_A$. The bimodules for distinct $k$ are irreducible and inequivalent by Proposition \ref{tl}. Schur's lemma now gives scalar matrices $S_k(T)$ acting on the rows. This defines a unique linear functional $f$ on the coefficient basis, with $f(1)=1$.
+
+For positivity, take a finite direct sum $w$ of irreducibles and a spectral coisometry $W$ for it. Covariance and the row identity yield
+\[
+ f(w_{ij}^*w_{kl})1=\sum_{a,b} W_{ja}\,T(W_{ia}^*W_{kb})\,W_{lb}^* .
+\]
+Indeed expand the coaction of the product and sum using $WW^*=1$ on both sides. The matrix on the right, with indices $(i,j),(k,l)$, is positive by complete positivity. As $w$ varies this gives positivity on every square.
+\end{proof}
+
+Define $d(T)=3-Tr(S_1(T))$. This number is real since the character $\chi_2$ is self-adjoint. We allow any finite matrix amplification, with $A$ included diagonally.
+
+\begin{thm}\label{optimum}
+For an $A_\infty$ subfactor of index $(q+q^{-1})^2>4$, the minimum of $d(T)$ among compositions
+\[
+ P\longrightarrow M_l(B_{2n})\longrightarrow P
+\]
+of normal unital completely positive $A$-bimodule maps, with $l\geq1$ arbitrary, is $4\sin^2(\pi/(2n+3))$. One can take $l=2n+1$.
+\end{thm}
+\begin{proof}
+The first map preserves the states obtained from $\phi$ on the source and the normalized trace on the target, by uniqueness of the normal $A$-central state on $P$. It therefore extends to a bounded bimodule map on the Hilbert spaces. As an $A$-bimodule $L^2(B_{2n})$ is the Hilbert space completion of $Y_{2n}$ by the basic construction. Equivalently, right endomorphisms of $Y_n$ give $Y_n\otimes_A\bar Y_n$, and $Y_n$ is self-conjugate. Only spins up to $2n$ occur there, including after matrix amplification. Thus the first map kills the other spins. Apply Lemma \ref{positive} and Proposition \ref{towerrate} to get the lower bound. The maps of Proposition \ref{towerfactor} for $c_n$ give equality.
+\end{proof}
+
+In particular the optimum is independent of the index. The Hilbert space dimensions of the representations of $SO_3^q$ and the fusion rules suffice for this computation.
+
+\section{A locally trivial extension}\label{diagonalsquare}
+
+For an $A_\infty$ subfactor, Popa \cite{popa} obtained a commuting square with a locally trivial subfactor, by working in the enveloping factor of the Jones tower. A projection of trace $s<1/2$ in the relative commutant has expectation $1-s$, and adjoining this projection to the original upper factor generates the new upper factor. We will obtain these properties for an arbitrary subfactor of index $N>4$.
+
+Put $s=r_2=q^2/(1+q^2)$, so that $r_1=1-s$ and $s(1-s)=1/N$. Consider the centralizer of the product state obtained by reversing the $2$ weights of $\psi$ on the matrix leg, so $\psi'(x)=sx_{11}+(1-s)x_{22}$. We have
+\[
+ L=(D\otimes P)_{\psi'\otimes\phi}
+   =\begin{pmatrix} C&P_{-1}\\ P_1&C\end{pmatrix},
+ \qquad C=P_\phi,\qquad p=p_1=e_{11}\otimes1.
+\]
+We identify $C$ with $1\otimes C$ and view $A$ as a subfactor of $C$. By the modular formula, $j_{ij}(x)$ has eigenvalue $r_i/r_j$ for $x\in B$, so $j(B)\subset L$.
+
+\begin{thm}\label{localextension}
+We have a commuting square of $\mathrm{II}_1$ factors with the indicated horizontal expectations
+\[
+ \begin{array}{ccc}
+ A&\subset&j(B)\\
+ \cap&&\cap\\
+ C&\subset&L
+ \end{array}
+ \qquad
+ E:L\to C,\qquad E(z)=(1-s)z_{11}+sz_{22},
+\]
+where $Ej=E_A$. The lower inclusion is locally trivial of index $N$, with
+\[
+ C'\cap L=\mathbb C p+\mathbb C(1-p),\qquad
+ \tau_L(p)=s,\qquad E(p)=1-s.
+\]
+Every finite right basis for $B$ over $A$ gives by $j$ a right basis for $L$ over $C$ with respect to $E$. In particular the square is nondegenerate.
+\end{thm}
+
+\begin{proof}
+The trace on $L$ is the restriction of $\psi'\otimes\phi$. Each diagonal corner is a copy of the factor $C$, and $P_1\ne0$, so $L$ is a factor. Both corner maps from $C$ are onto, which is local triviality. For an off-diagonal element $y$ commuting with $C$, both $yy^*$ and $y^*y$ are scalar in their respective corners. If $y\ne0$ this gives an equivalence of the $2$ projections of different traces. This proves the relative commutant formula.
+
+For either projection $e\in\{p,1-p\}$, the right $eLe$-dimension of $L^2(L)e$ is $1/\tau_L(e)$, by the dimension formula for corners. Adding the $2$ dimensions gives
+\[
+ [L:C]=\frac1s+\frac1{1-s}=N.
+\]
+The expectation $E$ is the restriction of $\psi\otimes id$, hence $Ej=E_A$. In particular $C\cap j(B)=A$. The trace preserving expectation onto $C$ has the weights $s,1-s$ in that order.
+
+Let $(b_l)$ be a finite right basis, so $x=\sum_l b_l E_A(b_l^*x)$ for $x\in B$. In the orthonormal basis $d_{ij}=e_{ij}/\sqrt{r_j}$ of $D$ write $V_l$ for the column of $j(b_l)$ and $Z$ for the column of $z\in L$. The basis identity gives
+\[
+ Z=\sum_l V_l V_l^* Z,\qquad V_l^*Z=E(j(b_l)^*z)\in C.
+\]
+Thus $z=\sum_l j(b_l)E(j(b_l)^*z)$, as claimed.
+\end{proof}
+
+We next show that one diagonal entry already generates $C$. Here it is important to use all tensor powers of the representation on $D$.
+
+\begin{prop}\label{oneentry}
+For the above square we have
+\[
+ C=W^*(j_{11}(B))=W^*(j_{22}(B)),\qquad L=W^*(j(B),p),
+\]
+where the first $2$ algebras are formed inside $P$.
+\end{prop}
+
+\begin{proof}
+Put $\xi=e_{11}/\sqrt{r_1}\in L^2(D,\psi)$. For the action by conjugation with $U$ its diagonal coefficient is $aa^*=1-q^2x$, with $x=b^*b$. Hence the diagonal coefficient of $\xi^{\otimes k}$ in $v^{\otimes k}$ is $(1-q^2x)^k$.
+
+The vector $\xi^{\otimes k}$ has torus weight $0$. The spins occurring are at most $k$, and the spin $k$ occurs once. If the projection of $\xi^{\otimes k}$ onto this last summand vanished, the diagonal coefficient would be a linear combination of $f_0(x),\ldots,f_{k-1}(x)$. This is impossible by degree. Thus for an isometric intertwiner $T:v_k\to v^{\otimes k}$, the vector $T^*\xi^{\otimes k}$ spans the weight $0$ line of $v_k$.
+
+Take any column $Y\in F_\alpha(v_k)$. By the tensor property, $(T\otimes id)Y$ is a sum of products of columns $j(y_1),\ldots,j(y_k)$ on successive legs. Indeed the tensor products here are over $A$, and finite right bases suffice. Taking the $\xi^{\otimes k}$ coordinate gives a sum of terms
+\[
+ r_1^{k/2} j_{11}(y_1)\ldots j_{11}(y_k).
+\]
+This coordinate is a nonzero scalar multiple of the weight $0$ entry of $Y$. These entries span a weakly dense subspace of $C$, by averaging the spectral algebra over the modular circle. This proves the first assertion for $j_{11}$. For $j_{22}$ use $r_1j_{11}+r_2j_{22}=E_A$ and $j_{ii}|_A=id$.
+
+It follows by cutting down with $p$ and $1-p$ that $W^*(j(B),p)$ contains both diagonal corners, hence $1\otimes C$. The basis formula now gives $L$.
+\end{proof}
+
+The square commutes for $E$. For the trace preserving expectation we have
+\[
+ E_C^\tau(j(x))=s j_{11}(x)+(1-s)j_{22}(x).
+\]
+If this belonged to $A$ for all $x\in B$, the formula for $Ej$ and $s\ne 1/2$ would give $j_{11}(B)\subset A$, hence $C=A$ by Proposition \ref{oneentry}. But a spectral coisometry $W$ for spin $1$ has a nonzero entry in its weight zero row, by $WW^*=1$. This entry belongs to $C$ and has zero Haar average. Thus the square fails to commute for the trace preserving expectations.
+
+When $A=R$ we can fix the entire lower row in advance. We include the normalization argument because the trace of the distinguished projection matters here.
+
+\begin{thm}\label{fixedbottom}
+If $A=R$, the extension in Theorem \ref{localextension} has $C\simeq L\simeq R$. Up to isomorphism the lower inclusion with its projection $p$ and expectation $E$ depends only on $N$. It can be taken to be any locally trivial inclusion of copies of $R$ with corner traces $s,1-s$ and expectation given by the reversed weights on the $2$ inverse corner maps.
+\end{thm}
+
+\begin{proof}
+By injectivity of $P$ and the expectations onto the $2$ centralizers, $C$ and $L$ are injective, hence hyperfinite by Connes \cite{connes}. Write $K=R\bar\otimes B(\ell^2)$ with its usual semifinite trace $Tr$. We claim that every such lower row is obtained by cutting down
+\[
+ \{\operatorname{diag}(\theta(x),x)\mid x\in K\}\subset M_2(K),
+ \qquad Tr\circ\theta=q^2 Tr,
+\]
+by $\operatorname{diag}(\theta(e),e)$, with $Tr(e)=1-s$. In the coordinates of the second corner the expectation before compression is
+\[
+ (z_{ij})\ \longmapsto\ (1-s)\theta^{-1}(z_{11})+sz_{22}.
+\]
+Indeed, tensor the lower inclusion with $B(\ell^2)$. In the stabilized upper factor identify each of the $2$ infinite diagonal projections with the identity by a partial isometry. This gives matrix coordinates over $K$ in which the stabilized corner maps are isomorphisms $\rho_1,\rho_2$ from the stabilized lower factor onto $K$. With the product traces their moduli are $s,1-s$. Thus $\theta=\rho_1\rho_2^{-1}$ has modulus $q^2$, and $e$ is the image under $\rho_2$ of the identity tensored with a rank one projection.
+
+By Connes \cite{outer} all automorphisms of $K$ of modulus $q^2\ne1$ are conjugate. We can make the conjugacy trace preserving. Indeed take as common model $\theta_0\otimes id$ on $K\bar\otimes K\simeq K$, with $\theta_0$ of modulus $q^2$. An automorphism of arbitrary positive modulus on the second leg commutes with the model, so we can cancel the modulus of the conjugating map. The resulting entrywise isomorphism preserves the displayed expectation and the trace of $e$. Finally, if $ueu^*=e'$ in the common model, conjugation by $\operatorname{diag}(\theta(u),u)$ identifies the compressions, preserving the first corner and intertwining the expectations. This proves the assertion.
+\end{proof}
+
+\section{The projection relation}\label{popaextension}
+
+We can recover the extension from the mixed moments of $B$ and a single projection. The point is that the $2$ corners are isomorphic, but their traces are different. This gives a recursion which works at every index $N>4$.
+
+We identify $B$ with its image in a locally trivial extension $C\subset L$ as above. Write $p=p_1$, $f=1-p$ and put
+\[
+ \tau_L(p)=s,\qquad E(p)=1-s,\qquad d=\frac{1-s}{s}>1.
+\]
+We assume $A\subset C$ and $E|_B=E_A$ for the normal conditional expectation $E:L\to C$. We call the extension generated if $L=W^*(B,p)$.
+
+The corner maps identify $C$ with the graph of an isomorphism $\gamma:pLp\to fLf$. Thus $C=\{y+\gamma(y)\mid y\in pLp\}$. In the first corner the expectation is
+\[
+ pE(z)=(1-s)pzp+s\gamma^{-1}(fzf).
+\]
+Indeed this holds on each diagonal corner by bimodularity. The density of $\tau_C E$ with respect to $\tau_L$ is affiliated with $C'\cap L=\mathbb C p+\mathbb C f$, so this state vanishes on the off-diagonal corners. Testing against $C$ gives the same conclusion for $E$.
+
+\begin{thm}\label{popaunique}
+For every subfactor $A\subset B$ of index $N>4$, the generated locally trivial extension with reversed weights is unique up to a unique isomorphism fixing $B$ and the marked projection. In the $A_\infty$ case it is the extension of Popa \cite{popa}.
+\end{thm}
+\begin{proof}
+For $x\in B$ write $T(x)=s^{-1}E_A(x)-dx$. The expectation formula gives
+\[
+ \gamma^{-1}(fxf)=pT(x)p.
+\]
+Since $\gamma$ preserves the normalized corner traces, we obtain
+\[
+ \tau_L(fx_1f x_2\ldots fx_n)
+ =d\,\tau_L(pT(x_1)pT(x_2)\ldots pT(x_n))
+\]
+for any $x_1,\ldots,x_n\in B$. By cyclicity we can insert the final corner projection on either side.
+
+Put $m_n(x_1,\ldots,x_n)=\tau_L(px_1p x_2\ldots px_n)$. On expanding $f=1-p$, the term with $n$ projections on the left is $(-1)^n m_n$. On the right the term using only $-dx_j$ is $d(-d)^n m_n$. Every other term on the right contains some $E_A(x_j)$ between $2$ consecutive projections, in cyclic order. For $n\geq2$ we can remove one of them since $p$ commutes with $A$. For $n=1$ we use $\tau_L(pa)=s\tau_A(a)$ for $a\in A$. Thus the coefficient of the unknown moment is
+\[
+ (-1)^n(1-d^{n+1})\ne0.
+\]
+Starting with the trace on $B$, this determines all the moments, with $m_1(x)=s\tau_B(x)$.
+
+The trace GNS construction now identifies any $2$ generated upper factors over $B,p$. Compressing words in $B,p$ shows that $pBp$ generates $pLp$ and $fBf$ generates $fLf$. Hence the formula for $\gamma^{-1}$ determines $\gamma$, and then $C$ and $E$ are determined as well.
+
+Existence follows from Theorem \ref{localextension} and Proposition \ref{oneentry}. For the extension of Popa, parts (i), (iii), (v) and (vi) of the first assertion of his proposition give local triviality, the reversed weight, generation and the restriction of the expectation, respectively. The expectation is normal by its finite sum formula. This proves the last assertion.
+\end{proof}
+
+We give the converse as a test involving only $B$ and a projection. In fact it is enough to use elements centered over $A$.
+
+\begin{prop}\label{cornercriterion}
+Let $A\subset B$ have index $N>4$, with $s<1/2$ given by $s(1-s)=1/N$. In a finite von Neumann algebra $L$ containing $B$, with faithful normal tracial state $\tau_L$, let $p\in A'\cap L$ be a projection of trace $s$ and assume $L=W^*(B,p)$. Put $f=1-p$ and $d=(1-s)/s$. Then $L,p$ give the generated extension of Theorem \ref{popaunique} if and only if
+\[
+ \frac{\tau_L(fx_1\ldots fx_n)}{1-s}
+ =(-d)^n\frac{\tau_L(px_1\ldots px_n)}{s}
+\]
+for all $n\geq1$ and all $x_1,\ldots,x_n\in\ker E_A$.
+\end{prop}
+\begin{proof}
+Necessity follows from $T(x)=-dx$ for $x\in\ker E_A$. Conversely, the identity extends to the equality of normalized moments for the $2$ families
+\[
+ fxf,\qquad pT(x)p,\qquad x\in B.
+\]
+Indeed $T$ is an $A$-bimodule map fixing $A$. Expand each $x$ into its expectation and its centered part. A letter in $A$ can be absorbed into an adjacent letter in either corner, and a centered letter stays centered under multiplication by $A$. Words entirely in $A$ give $\tau_A$ in both corners.
+
+Both families respect the involution and generate their respective corners, since $T$ is invertible as a linear map. The trace GNS construction therefore gives an isomorphism $\gamma^{-1}:fLf\to pLp$ sending $fxf$ to $pT(x)p$. The recursion in the proof of Theorem \ref{popaunique} also applies here. Thus $L$ with $B,p$ is isomorphic to the upper factor with its generators in Theorem \ref{localextension}. In particular $L$ is a factor. The graph of $\gamma$ contains $A$, and the expectation defined by the corner formula restricts to $E_A$ on $B$. This gives the required extension.
+\end{proof}
+
+Without generation the moments still determine the isomorphism between the corners of $W^*(B,p)$. They need not determine an isomorphism of the full corners. Indeed, tensor a generated extension with $R$ and keep $B\otimes1$ and $p\otimes1$. Each $\gamma\otimes\beta$, with $\beta$ an automorphism of $R$, gives the same formula on the compressions of $B$.
+
+
+The moment test of Proposition \ref{cornercriterion} involves words of arbitrary length. We show that a single relation implies all these identities. The argument consists in passing from one projection to another, with the errors in the moments growing at each step.
+
+Fix a finite right basis $b_1,\ldots,b_l$ of $B$ over $A$. We keep $s(1-s)=1/N$, $s<1/2$, and write $r=1-s$ and $d=r/s$. Let $B\subset L$ with $L$ a finite von Neumann algebra with faithful normal tracial state $\tau_L$. For $p\in A'\cap L$ the expression $\sum_i b_i p b_i^*$ is independent of the basis. Indeed, expanding any other basis in this one, we can move the coefficients in $A$ past $p$ and sum by the basis identity.
+
+\begin{thm}\label{onerelation}
+Let $A\subset B$ have index $N>4$, and let $p\in A'\cap L$ be a projection of trace $s$. Then $W^*(B,p)$ with its copy of $B$ and its marked projection is the generated extension of Theorem \ref{popaunique} if and only if
+\[
+ \sum_i b_i p b_i^*=\frac1r\,1
+\]
+for a finite right basis of $B$ over $A$.
+\end{thm}
+\begin{proof}
+In the extension of Theorem \ref{localextension}, $p=e_{11}\otimes1$. The entries of the first column of $j(b_i)$ are the corresponding entries of the matrix $V$ divided by $\sqrt r$. Thus $VV^*=1$ gives the relation.
+
+For the converse consider the matrices over $L$ given by
+\[
+ \rho(x)_{ij}=E_A(b_i^*xb_j)p,\qquad
+ \eta_i=E_A(b_i^*)p,\qquad W_i=\sqrt r\, b_i p,
+\]
+where $\eta$ is a column and $W$ a row. The basis formula gives a normal representation $\rho$ of $B$ with unit $e=\rho(1)$, satisfying
+\[
+ \eta^*\rho(x)\eta=E_A(x)p,\qquad
+ W\rho(x)=xW,\qquad W\eta=\sqrt r\,p.
+\]
+We have $e\eta=\eta$, and $\rho(x)\eta$ has entries $E_A(b_i^*x)p$. In particular
+\[
+ \sum_i\rho(b_i)\eta\eta^*\rho(b_i)^*=e
+\]
+because the columns $\rho(b_i)\eta$ are the columns of $e$.
+
+By hypothesis $WW^*=1$, so $g=e-W^*W$ is a projection commuting with $\rho(B)$. Write $\widetilde\tau=Tr_l\otimes\tau_L$ with $Tr_l$ unnormalized. We have $\tau_L(ap)=s\tau_A(a)$ for $a\in A$ since $A$ is a factor. Thus
+\[
+ \widetilde\tau(e)=s\sum_i\tau_B(b_i^*b_i)=sN,\qquad
+ \widetilde\tau(g)=sN-1=s/r.
+\]
+Use the new algebra $L_+=gM_l(L)g$ with normalized trace $\tau_+=d\widetilde\tau|_{L_+}$, and the copy $x_+=g\rho(x)$ of $B$ in this algebra. The representation is faithful since $B$ is a factor and $g\ne0$.
+
+Since $\eta^*g\eta=sp$, the column $U=s^{-1/2}g\eta$ satisfies $U^*U=p$. Put
+\[
+ f_+=UU^*,\qquad p_+=g-f_+.
+\]
+We have $a_+U=Ua$ for $a\in A$, so $p_+$ commutes with the new copy of $A$. Also $\tau_+(f_+)=ds=r$, hence $\tau_+(p_+)=s$. Using the identity for the columns of $e$ we get
+\[
+ \sum_i (b_i)_+ f_+ (b_i)_+^*=s^{-1}g,\qquad
+ \sum_i (b_i)_+ p_+ (b_i)_+^*=(N-s^{-1})g=r^{-1}g.
+\]
+Thus we can repeat the construction indefinitely.
+
+The relation between successive moments follows from
+\[
+ U^*x_+U=s^{-1}\eta^*g\rho(x)\eta
+ =s^{-1}(E_A(x)p-rpxp)=pT(x)p,
+\]
+with $T$ as in Theorem \ref{popaunique}. Put $x_j^+=(x_j)_+$. Transferring the product through the column $U$ gives
+\[
+ \tau_+(f_+ x_1^+\ldots f_+ x_n^+)
+ =d\,\tau_L(pT(x_1)\ldots pT(x_n)).
+\]
+The two sides now refer to different stages.
+
+Denote by $m_n^{(k)}$ the moments with $n$ copies of the projection at stage $k$, starting at $k=0$. Let $m_n$ be the moments of the generated extension. We prove $m_n^{(k)}=m_n$ for every $k$, by induction on $n$. The traces on $B$ agree. Suppose the assertion known for all shorter words and all stages. Expand the preceding identity as in Theorem \ref{popaunique} and subtract the identity for the generated extension. The shorter words cancel, giving
+\[
+ m_n^{(k+1)}-m_n=d^{n+1}(m_n^{(k)}-m_n).
+\]
+For $n=1$ the term with $E_A(x_1)$ cancels by the common trace $s$ of the projections. For fixed arguments the moments are bounded in absolute value by $\prod_j\|x_j\|$. Since $d>1$, all the differences vanish. The trace GNS identification proves the result.
+\end{proof}
+
+There is also a formulation in terms of the distance to the smaller factor. Write $E_B^\tau:L\to B$ for the trace preserving expectation.
+
+\begin{cor}\label{distance}
+Under the assumptions of Theorem \ref{onerelation}, the single relation is equivalent to $E_B^\tau(p)=s1$ together with
+\[
+ \|[p,x]\|_2^2=\frac{2}{N-1}\|x-E_A(x)\|_2^2
+\]
+for every $x\in B$. In particular $B\cap\{p\}'=A$ in the generated extension.
+\end{cor}
+\begin{proof}
+The first moment gives $E_B^\tau(p)=s1$. For $x\in\ker E_A$, the second moment in Proposition \ref{cornercriterion} gives
+\[
+ (d^3-1)\tau_L(px^*px)=(1-2s)\|x\|_2^2.
+\]
+Since $(1-2s)/(d^3-1)=s-1/(N-1)$, expansion of the commutator gives the formula. Subtracting $E_A(x)$ gives it for arbitrary $x$.
+
+Conversely the two assumptions give
+\[
+ \tau_L(px^*px)=s\|x\|_2^2-\frac{\|x\|_2^2-\|E_A(x)\|_2^2}{N-1}.
+\]
+Put $S=\sum_i b_i p b_i^*$. We have $\tau_L(S)=sN=1/r$. Sum the last formula for $x=b_i^*b_j$ over $i,j$. The sums of the squared norms of $x$ and $E_A(x)$ are $N^2$ and $N$, respectively, by $\sum_i b_i b_i^*=N1$ and the Gram projection $(E_A(b_i^*b_j))_{ij}$. Thus
+\[
+ \tau_L(S^2)=sN^2-N=1/r^2.
+\]
+The variance vanishes, proving the relation.
+\end{proof}
+
+\section{Traces and sums of projections}
+
+We first express the uniqueness result of Theorem \ref{onerelation} in terms of traces. Consider the universal unital $C^*$-algebra generated by $B$ and a projection $p$ commuting with $A$ and satisfying the relation in Theorem \ref{onerelation}. This is a quotient of the full unital free product of $B$ and $\mathbb C^2$, and contains $B$ faithfully by the construction above.
+
+\begin{cor}\label{uniquetrace}
+There is a unique tracial state on this algebra taking the value $s$ on $p$. Its GNS von Neumann algebra is the upper factor of the generated extension. If $A'\cap B=\mathbb C$, this is the only tracial state.
+\end{cor}
+\begin{proof}
+Every tracial state restricts to the unique tracial state of the finite factor $B$. Thus the copy of $B$ in the trace GNS von Neumann algebra is faithful and normal. Theorem \ref{onerelation} gives uniqueness at the prescribed value. In the irreducible case $E_B^\tau(p)$ is scalar since it commutes with $A$. Taking the trace of the relation therefore gives $N\tau_L(p)=1/r$, as desired.
+\end{proof}
+
+The value of the trace cannot be dropped in general. Take $B=R$ and let $A\subset B$ itself be locally trivial with corner traces $s,r$. Let $p$ be the larger corner projection, of trace $r$. Then $S=\sum_i b_i p b_i^*$ commutes with $B$. Indeed expand $xb_i$ by the basis identity, move the coefficients past $p$ and sum to get $xS=Sx$. Moreover
+\[
+ \tau_B(S)=\sum_i\tau_A(E_A(b_i^*b_i p))=\dim_A L^2(B)p=1/r.
+\]
+Here the middle expression is the module trace of right multiplication by $p$, and the dimension follows from $Ap=pBp$. Thus the same relation holds with the other trace value.
+
+We can in fact determine all the tracial states of the universal algebra. Denote it by $\mathcal U$. Put $\alpha=\tau_B|_{A'\cap B}$ in the next proof only, and use $\beta$ for the other normalized trace on $A'\cap B$, given by right multiplication on $L^2(B)_A$ divided by $N$.
+
+\begin{thm}\label{tracelist}
+For $A\subset B$ of index $N>4$, the universal algebra $\mathcal U$ of the projection relation has a unique tracial state unless $A\subset B$ is locally trivial. In the locally trivial case its tracial states form a closed interval, parametrized by $\tau(p)\in[s,1-s]$, with $s<1/2$ and $s(1-s)=1/N$.
+\end{thm}
+\begin{proof}
+Work in the tracial GNS algebra and write $t=\tau(p)$. Repeat the construction of Theorem \ref{onerelation} without fixing $t$. All matrix identities still hold. Now
+\[
+ \widetilde\tau(g)=Nt-1,\qquad
+ \widetilde\tau(f_+)=t,\qquad t_+=1-\frac{t}{Nt-1}.
+\]
+Indeed $\tau(ap)=t\tau_A(a)$ for $a\in A$. The projection relation forces $t>0$, so $Nt-1\geq t>0$. Iteration gives tracial states of the same algebra and
+\[
+ t_+-t=-\frac{N(t-s)(t-r)}{Nt-1},\qquad r=1-s.
+\]
+At each step $Nt_k-1\geq t_k$ gives $t_k\geq 1/(N-1)$, so the denominators are bounded away from zero. For $t<s$ the iterates would therefore decrease to a fixed point below $s$, which is impossible. Applying the same argument to $1-p$, with $r,s$ interchanged in the matrix construction, gives $t\leq r$. For $s<t<r$ the iterates increase to $r$, since the transformation is increasing and fixes $r$. Compactness therefore gives a trace at $r$ whenever there is one above $s$.
+
+Suppose $t=r$. Put $h=E_B^\tau(p)\in A'\cap B$. Then $0\leq h\leq1$, $\alpha(h)=r$ and $\beta(h)=s$ by tracing the projection relation. For any proper nonzero projection $e\in A'\cap B$ the dimension formula gives
+\[
+ N\alpha(e)\beta(e)=[eBe:Ae]\geq1.
+\]
+Indeed $L^2(B)e$ has dimension $1/\alpha(e)$ over $eBe$ and $N\beta(e)$ over $Ae$. The same bound holds for $1-e$.
+
+Choose $e$ to maximize $(\alpha-\beta)(e)$, by the positive part of this functional on the finite dimensional relative commutant. Its value is at least $(\alpha-\beta)(h)=r-s>0$. Put $x=\alpha(e),y=\beta(e)$. The preceding inequalities give
+\[
+ xy\geq rs,\qquad (1-x)(1-y)\geq rs .
+\]
+Thus $1\geq\sqrt{4rs+(x-y)^2}$, by applying the bounds to $x+y$ and $2-x-y$. We must have $x-y=r-s$, $x=r$, $y=s$, with equality in both corner bounds. The indices being $1$, both compressed inclusions are equalities. This makes the inclusion locally trivial. Its relative commutant is $\mathbb C e+\mathbb C(1-e)$ by the unequal traces. Hence $h=e$ and $p=e$ by faithfulness of the GNS trace. The trace at $r$ is unique and was constructed above.
+
+Finally take $2$ traces with the same $t>s$ and iterate both. Their iterates converge weakly on $\mathcal U$ to the unique trace at $r$, by compactness. By induction on word length the differences $\Delta_n$ of their $n$th moments vanish. Indeed, once they vanish for shorter words at all stages, the same expansion as in Theorem \ref{onerelation}, with the new trace normalization, gives
+\[
+ \Delta_n^{(k+1)}=\frac{d^n}{Nt_k-1}\Delta_n^{(k)},\qquad d=r/s.
+\]
+For $n=1$ the constant terms agree since the traces of the projections agree. Each multiplier is at least $1$, as $Nt_k-1\leq Nr-1=d$. The differences tend to zero and so vanish identically. Convex combinations of the endpoint traces give all intermediate values in the locally trivial case.
+\end{proof}
+
+We give an application to the scalar sums of projections of Kruglyak, Rabanovich and Samoilenko \cite{krs}. For $n\geq5$ the interval in their theorem has endpoints
+\[
+ \lambda_\pm=\frac{n\pm\sqrt{n^2-4n}}2.
+\]
+Shulman \cite{shul} proved existence of a trace at every admissible scalar. Ozawa \cite{mr} realized every interior point in the hyperfinite factor. The preceding construction, related to the reflection functors in \cite{krs}, gives a direct argument at both endpoints, including uniqueness of the joint distribution.
+
+\begin{thm}\label{endpoints}
+For $n\geq5$ and either choice of sign, the universal unital $C^*$-algebra generated by $n$ projections with sum $\lambda_\pm 1$ has a unique tracial state. Its tracial GNS von Neumann algebra is $R$.
+\end{thm}
+\begin{proof}
+Taking complements reduces us to $\lambda_-$. Use $N=n$, so that $\lambda_-=1/r=ns$. Take an outer action of the cyclic group of order $n$ on $A=R$ and $B=A\rtimes\mathbb Z_n$, with its group unitaries $u_i$ as an orthonormal right basis. For instance one can use the infinite tensor product of conjugations by the regular representation. Outerness follows by applying a nonidentity element to a sequence of single site diagonal projections going to infinity in the tensor product. Then $B$ is a factor, hyperfinite by the finite index inclusion. In the hyperfinite extension of Theorem \ref{localextension} the projections $u_i p u_i^*$ sum to $1/r$ by Theorem \ref{onerelation}.
+
+For uniqueness, let $P_i$ be any such projections in a finite tracial von Neumann algebra. In its $n$ by $n$ matrices put
+\[
+ e=diag(P_i),\qquad W=\sqrt r\,(P_1,\ldots,P_n),\qquad g=e-W^*W.
+\]
+Then $WW^*=1$, $g$ is a projection of unnormalized trace $1/r-1=1/d$, and $g_{ii}=sP_i$. Let $e_i$ denote the diagonal matrix supported at $i$ with entry $P_i$. In the corner with unit $g$ the elements
+\[
+ F_i=s^{-1}g e_i g,\qquad P_i^+=g-F_i
+\]
+are projections, since $e_i g e_i=s e_i$. We have $\sum_i P_i^+=(n-1/s)g=g/r$, so we can repeat the operation. For the normalized corner trace we have $\tau_+(P_i^+)=1-d\tau(P_i)$. Bounded iteration forces $\tau(P_i)=1/(1+d)=s$.
+
+For a cyclic word $i_1,\ldots,i_k$ of length $k\geq2$ with distinct neighbors, including the last and first, the off-diagonal entries $g_{ij}=-rP_iP_j$ give
+\[
+ \tau_+(F_{i_1}\ldots F_{i_k})=d(-d)^k\tau(P_{i_1}\ldots P_{i_k}).
+\]
+Indeed the matrix trace of the product reduces by cyclicity to the product of those entries along the word, with the factor $d s^{-k}$. Comparing any $2$ initial traces and expanding $F_i=g-P_i^+$, induction on length now multiplies their moment differences by $d^{k+1}$ at each step. Equal neighbors reduce to shorter words by idempotence. Boundedness gives equality of all moments.
+
+The unique trace is extreme, so the generated von Neumann algebra is a factor. It is injective by the realization inside $R$ and the trace preserving expectation. The number $\lambda_-$ is irrational since $n^2-4n=(n-2)^2-4$ lies strictly between consecutive squares for $n\geq5$. A matrix factor is therefore impossible, proving the result.
+\end{proof}
+
+We can now fix a single inclusion of hyperfinite factors and give a parameter space for all the subfactors at the given index. Keep $C\subset L$ with $p,E$ as in Theorem \ref{fixedbottom}. In the next statement all subalgebras are unital von Neumann subalgebras.
+
+\begin{cor}\label{orbits}
+Consider the $\mathrm{II}_1$ subfactors $B\subset L$ satisfying
+\[
+ E(B)\subset B,\qquad \tau_L E|_B=\tau_L|_B,\qquad
+ Z(B\cap C)=\mathbb C,\qquad
+ span(BC)=L,\qquad W^*(B,p)=L.
+\]
+Their orbits under automorphisms of $L$ preserving $C,p,E$ correspond via $B\to(B\cap C\subset B)$ to the isomorphism classes of hyperfinite subfactors of index $N$.
+\end{cor}
+\begin{proof}
+Write $A=B\cap C$. The restriction of $E$ is the trace preserving expectation onto $A$. The expectation $E$ has a finite index bound $E(z)\geq c z$ for $z\geq0$, since the diagonal part dominates $z/2$ and both weights are positive. Thus $A$ is diffuse. Indeed, if it were a matrix algebra, taking its trace would bound the norm of every positive element of $B$ by a fixed multiple of its trace, which is impossible. The index $[B:A]$ is finite by the same bound. Both factors are hyperfinite by expectation from $L$.
+
+Take a finite right basis of $B$ over $A$. By the span condition and right $C$-linearity it is a right basis of $L$ over $C$ for $E$. Hence its index sum is $N1$, as can be checked using the basis in Theorem \ref{localextension}. The sum is independent of the basis by expanding one basis in the other. Here one can use any single model of the lower row, for instance the extension obtained by starting with the locally trivial subfactor of index $N$ in $R$ itself. Thus $[B:A]=N$. Existence of all orbits follows from Theorems \ref{localextension} and \ref{fixedbottom} and Proposition \ref{oneentry}. An isomorphism of the original inclusions extends by Theorem \ref{popaunique}, as required.
+\end{proof}
+
+\section{The Pinzari-Roberts action and the principal graph}
+
+There are 2 ways to use the bimodule $ {}_A B_A$. We have used its multiplication and unit. Pinzari and Roberts \cite{pr,prsol} use the solution of the conjugate equations obtained from these maps. We will compare the resulting actions, and then see what is lost in passing from the first construction to the second.
+
+The representation $v$ on $D$ is real, with cup
+\[
+ r_D=m_D^*\eta_D,\qquad r_D^*r_D=N.
+\]
+Take $-1<\mu<0$ with $|\mu+\mu^{-1}|=N$, and let $u$ be the fundamental representation of $SU_2^\mu$. Its real cup $r_u$ has squared norm $N$. By the Temperley-Lieb presentation, as in Pinzari and Roberts \cite{pr}, we have a unitary tensor functor
+\[
+ J:Rep(SU_2^\mu)\to Rep(SO_3^q),\qquad J(u)=v,\qquad J(r_u)=r_D.
+\]
+In particular $J$ changes ordinary dimensions, sending a $2$-dimensional representation to a $4$-dimensional one.
+
+Let $L_K$ be the spectral functor of the restricted action on $K=A'\cap P$, using columns as above. The action is ergodic since $K^G=Z(A)=\mathbb C$. We use the functor to compare the $2$ constructions, so that the action in \cite{pr} can be kept on the right, with the conventions of that paper.
+
+\begin{thm}\label{prcomparison}
+For a subfactor $A\subset B$ of index $N=(q+q^{-1})^2>4$, the quasitensor functor giving the ergodic action of Pinzari and Roberts for $SU_2^\mu$ is unitarily isomorphic to
+\[
+ L_K J,\qquad |\mu+\mu^{-1}|=N,\qquad -1<\mu<0,
+\]
+where $J$ is the functor given by the real cup of $D$.
+\end{thm}
+
+\begin{proof}
+For a representation $w$ of $G$ we have
+\[
+ L_K(w)=Hom_{A-A}(A,F(w)).
+\]
+Indeed a bimodule map is determined by the image of $1$, which can be any central column in $F(w)$. The quasitensor maps are given by tensoring these central vectors over $A$. In particular
+\[
+ L_KJ(u^{\otimes k})=Hom_{A-A}(A,B^{\otimes_A k}).
+\]
+On the generating cup we have $FJ(r_u)=m^*\eta$. Given a right basis $(b_i)$ of $B$ over $A$, this map sends $1$ to
+\[
+ \sum_i b_i\otimes_A b_i^*,
+\]
+by the basis formula. This is precisely the real structure of Pinzari and Roberts \cite{pr}. Thus the maps on all arrows between tensor powers agree, as do the Hilbert space structures and the quasitensor maps. Passing to sums and subobjects proves the assertion. The duality theorem of Pinzari and Roberts \cite{prd} now gives their ergodic action, with the same choice of completion.
+\end{proof}
+
+We explain what these actions see of the principal graph. Write $M$ for the rectangular adjacency matrix, from the even to the odd vertices, with $M_{xy}$ the multiplicity at the edge $x,y$. Mark the trivial even bimodule. At a vertex $x$ use the right module dimension $d_x$, over $A$ at an even vertex and over $B$ at an odd vertex. Put
+\[
+ t_x=d_x\quad(x\text{ even}),\qquad t_y=\sqrt N d_y\quad(y\text{ odd}).
+\]
+Extension and restriction of right modules give $M d_{odd}=d_{even}$ and $M^t d_{even}=N d_{odd}$. Thus the $t$ vector is an eigenvector of the bipartite graph for $\sqrt N$, with $t_*=1$ at the root. When speaking of the graph with these dimensions we include the numbers $t$. On the even vertices alone use $MM^t$ as adjacency matrix, including its diagonal entries, and keep the same root and the even dimensions.
+
+\begin{thm}\label{weightedgraph}
+At fixed index $N>4$ we have the following descriptions up to equivariant isomorphism in the invariant state completions.
+\begin{enumerate}
+\item The $SO_3^q$ action on $K$, with the dual action forgotten, is classified by the rooted principal graph with its dimensions $t$.
+\item The Pinzari-Roberts action is classified by the rooted graph on the even vertices with matrix $MM^t$ and its dimensions $t$.
+\end{enumerate}
+In both cases the weight of an oriented edge from $x$ to $y$ in the quantum homogeneous space description is $t_y/t_x$.
+\end{thm}
+\begin{proof}
+We use the classification of De Commer and Yamashita \cite{dcy1,dcy2}. We spell out the choice of point and the weights. For a representation category of $SU_2^\nu$ one takes the simple objects of the module category, with edges given by the action of the fundamental representation. For an edge space $Hom(y,x\otimes u)$ the weights are the eigenvalues of $J_{xy}^*J_{xy}$, where $J_{xy}$ bends the edge with the fundamental cup. We use a right module category and draw this edge from $x$ to $y$. Here $u$ denotes the fundamental representation at the parameter under consideration. The graph without a point describes equivariant Morita equivalence. Keeping the simple object giving the spectral functor describes the action itself. Indeed a graph isomorphism carrying the point to the point gives a module equivalence carrying the chosen simple to its counterpart, by the edge space construction in \cite{dcy2}. The pointed duality in \cite{dcy1,nes} then applies. Passing between the reduced spectral algebra and its von Neumann completion loses no information, since an equivariant isomorphism identifies the spectral columns and the invariant states.
+
+For the first assertion view the $SO_3^q$ action as an $SU_2^q$ action with zero odd spectrum. Take the category with simple objects the even and odd bimodules of the principal graph. The fundamental representation acts on the right, from even to odd by tensoring with $H=\,{}_A B_B$, and back by tensoring with $\bar H=\,{}_B B_A$. Use the cups of Proposition \ref{transport} multiplied by $N^{1/4}$ on the even vertices and $-N^{-1/4}$ on the odd vertices. Their squared norms are $\sqrt N$ and straightening gives $-1$, as required for $q>0$.
+
+To check the identification on even powers, the fundamental cup can be taken to be
+\[
+ q^{-1/2}e_1\otimes e_2-q^{1/2}e_2\otimes e_1.
+\]
+On every second leg identify $e_2$ with $\bar e_1$ and $e_1$ with $-\bar e_2$. The cup on successive positions becomes exactly the 2 rescaled matrix cups with the indicated signs. Thus the even diagrams are transported as in Proposition \ref{transport}. At the root $A$ the spectral spaces are zero on odd powers and $Hom_{A-A}(A,Y_k)$ on powers $2k$, with the product of central vectors. This is the action on $K$. All vertices are reached since we took the principal graph.
+
+For an isometry $S:y\to x\otimes_A H$ with $x$ even, its mate is $(S^*\otimes1)(1_x\otimes R)$ with $R$ the rescaled even cup. For two such isometries $S,T$ the scalar product of the mates is computed by compressing $ST^*\otimes1$ with $1_x\otimes R$. Before rescaling this compression applies $E_A$ entrywise, in coordinates $x=eA^l$, $x\otimes_A H=eB^l$. Taking the right module trace thus gives
+\[
+ \sqrt N\,Tr_{-B}(ST^*)=\sqrt N\,d_y\,T^*S.
+\]
+Dividing by $d_x$ gives the weight $t_y/t_x$ on the entire edge space. The reverse weights are reciprocal by the conjugate equations.
+
+For the second assertion use the even objects alone with right tensoring by $Y$ and the real cup $m^*\eta$. This is the pointed module category of the preceding theorem, with adjacency $MM^t$. Again the edge weight is scalar. Indeed the compression of an endomorphism $T$ of $x\otimes_A Y$ by this cup has right trace $Tr_{-A}(T)$. In the coordinates $x=eA^l$ extend $T$ by zero to $B^l$. The compressed trace is
+\[
+ \sum_{i,c}\tau_B\big(T_{ii}(b_c)b_c^*\big)
+ =\sum_{i,c}\tau_A E_A\big(b_c^*T_{ii}(b_c)\big)=Tr_{-A}(T)
+\]
+by the basis formula. Applying this to matrix units of an edge space gives $d_y/d_x$ as asserted. The sums of outgoing weights are $\sqrt N$ and $N$, respectively, by the dimension equations. In both graphs the edge ratios recover the dimensions by multiplication along paths from the root, proving the classification.
+\end{proof}
+
+For the Jones inclusion of Proposition \ref{jonesexample} the principal graph is the line $\mathbb Z$ rooted at $0$. Indeed for $w\in Rep(SU_2^q)$ the spectral columns of $SU_2^q/\mathbb T$ are $w(\xi\otimes1)$ with $\xi$ fixed by $\mathbb T$. Products correspond to tensoring the vectors. This gives $Rep(\mathbb T)$ pointed at $1$, with action by restriction. The cup above gives weights $q^{\mp1}$ on the edges $z^n\to z^{n\pm1}$. Thus $t_n=q^{-n}$ and counting return paths gives $\dim(A'\cap B_k)=\binom{2k}{k}$. Compare the locally trivial description in \cite{pp,popa}.
+
+We will see that both steps of forgetting information can be strict. We first keep the whole principal graph and change the standard invariant. We use a Gassmann triple $(\Gamma,H,H')$, meaning that the two coset actions have the same permutation character. This is the condition used in arithmetic equivalence by Perlis \cite{perlis} and in Sunada's construction of isospectral manifolds \cite{sunada}.
+
+\begin{thm}\label{prloss}
+There are $2$ irreducible finite depth subfactors of $R$ of index $60$ with isomorphic ergodic actions of Pinzari and Roberts and nonisomorphic planar algebras. The automorphism groups of the canonical algebra objects in their positive even categories have orders $12$ and $4$.
+\end{thm}
+
+\begin{proof}
+Let $\Gamma$ be the affine group of the field $\mathbb F_{16}$. Choose a generator $a$ of $\mathbb F_{16}^*$ and take the subgroups of translations given by
+\[
+ \Gamma=\mathbb F_{16}\rtimes\mathbb F_{16}^*,\qquad
+ H=\mathbb F_4,\qquad H'=\mathbb F_2+\mathbb F_2 a.
+\]
+The sets $X=\Gamma/H$ and $X'=\Gamma/H'$ both have $60$ elements. Their permutation characters agree. Indeed the number of fixed points of $g$ on $\Gamma/H$ is
+\[
+ \frac{|C_\Gamma(g)|}{|H|}\,|H\cap{\cal O}_g|,
+\]
+where ${\cal O}_g$ is the conjugacy class of $g$. All nonzero translations belong to a single conjugacy class and each subgroup contains $3$ of them. Thus there is a real orthogonal intertwiner from $\mathbb R^X$ to $\mathbb R^{X'}$. For instance, take an invertible intertwiner $S+iT$ with $S,T$ real. Then $S+tT$ is invertible for some real $t$, and its orthogonal part does the job.
+
+Let $\Gamma$ act on $R$ by the infinite tensor product of conjugations by the left regular representation $\lambda$, and write $\sigma_g$ for the automorphisms. Consider
+\[
+ R^\Gamma\subset R^H,\qquad R^\Gamma\subset R^{H'}.
+\]
+We recall how the fixed point construction works here. First $(R^\Gamma)'\cap R=\mathbb C$. Indeed the expectation of an element of this commutant onto the first $n$ tensor factors belongs to the span of the $\lambda_g^{\otimes n}$, by the bicommutant theorem. Taking the expectation onto $n-1$ factors kills all terms with $g\ne1$, proving the claim by convergence. Thus both inclusions are irreducible and their endpoints are hyperfinite factors.
+
+For a unitary representation $s$ of $\Gamma$ use the bimodule of columns $x$ over $R$ with $\sigma_{g^{-1}}(x)=s(g)x$. In the diagonal of the first tensor factor take the unitary matrix $W_s$ with values $W_s(h)=s(h)$ for $h\in\Gamma$. Then the columns are exactly $W_s b$ with $b$ over $R^\Gamma$. Multiplication of entries implements tensor product, since the columns of $W_s,W_t$ give in this way the columns of $W_{s\otimes t}$. For a bimodule map with matrix $T$ in these bases, $W_tTW_s^*$ commutes with $R^\Gamma$ and hence is scalar entrywise. Its covariance says that it intertwines $s,t$. Conversely each such intertwiner gives a bimodule map. This proves full faithfulness.
+
+For $C(X)$ with the uniform measure, evaluation at $H$ identifies the corresponding algebra object with $R^H$, the inverse sending $b$ to $(\sigma_g(b))_{gH}$. The multiplication is pointwise and averaging the entries gives the trace preserving expectation. The same holds for $X'$. Thus both indices are $60$, by the column bases, and both inclusions have finite depth since $\Gamma$ is finite.
+
+The cup for $C(X)$ is $\sum_i e_i\otimes e_i$ for any real orthonormal basis $(e_i)$ of the real functions. Hence the orthogonal intertwiner carries this cup to the one for $C(X')$. Its tensor powers identify the $2$ functors of Theorem \ref{prcomparison}, including their quasitensor maps. This proves the assertion about the ergodic actions.
+
+Finally the planar algebra determines the positive even category with its canonical multiplication and unit. By full faithfulness, the automorphisms of the first algebra object are the $\Gamma$-equivariant permutations of $X$, forming a group isomorphic to $N_\Gamma(H)/H$. The same computation applies to $H'$. Every translation normalizes both subgroups. The multipliers preserving $H$ form $\mathbb F_4^*$, whereas a nonidentity multiplier preserving $H'$ would permute its $3$ nonzero elements without fixed points. It would have order $3$ and force $H'=\mathbb F_4$ since $1\in H'$. We obtain respectively
+\[
+ \frac{16\cdot3}{4}=12,\qquad \frac{16}{4}=4,
+\]
+so the planar algebras cannot be isomorphic.
+\end{proof}
+
+We check that the compact actions on $K$ in this example also agree. Recall the following elementary description of the principal graph for the inclusion $R^\Gamma\subset R^H$ just used. Suppose the intersection of the conjugates of $H$ is trivial. The even vertices are the irreducibles of $\Gamma$, the odd vertices are the irreducibles of $H$, and the edges are the restriction multiplicities.
+
+Indeed the faithful permutation representation on $\Gamma/H$ generates $Rep(\Gamma)$, since products of its coefficients separate points and span the functions on $\Gamma$. On the odd side the category consists of summands of the free right modules $V\otimes C(\Gamma/H)$ in $Rep(\Gamma)$. To see this in the subfactor, the free modules correspond to tensoring the even bimodules with $\,{}_{R^\Gamma}(R^H)_{R^H}$. The maps between them are exactly the even maps commuting with the right multiplication, by the full faithfulness above. An equivariant module is a bundle over the cosets by the minimal idempotents, and evaluation at $H$ identifies it with a representation of $H$. A free module gives the restriction of $V$ there, and every irreducible of $H$ occurs by using the regular representation of $\Gamma$. This proves the description. At finite depth the dimensions $t$ are forced by the graph, being the positive eigenvector for $\sqrt N$ normalized at the root.
+
+For the $2$ additive subgroups of $\mathbb F_{16}$ the intersection condition follows from transitivity of the multipliers on nonzero translations. Any isomorphism $H\to H'$ preserves the conjugacy class in $\Gamma$ of every element. Consequently the restrictions of each irreducible representation agree after this identification, by their characters. The rooted graphs agree, and Theorem \ref{weightedgraph} gives the same compact action on $K$. By Theorem \ref{rect} the dual actions cannot agree under any such identification.
+
+For the other distinction we change the finite groups. We use $UT_3(\mathbb F_3)$ for the upper triangular matrices of size $3$ with diagonal entries $1$.
+
+\begin{prop}\label{strict}
+There are irreducible finite depth subfactors of $R$ with isomorphic ergodic actions of Pinzari and Roberts and different principal graphs. In particular their $SO_3^q$ actions on $K$ are not isomorphic.
+\end{prop}
+\begin{proof}
+Inside $\Gamma=S_{27}$ take the regular permutation groups
+\[
+ H=\mathbb F_3^3,\qquad H'=UT_3(\mathbb F_3).
+\]
+Both have order $27$ and exponent $3$, since $(1+T)^3=1$ for strictly upper triangular $T$ of size $3$ in characteristic $3$. Every nonidentity element in either group is a product of $9$ disjoint cycles of length $3$. The permutation characters on the $2$ coset spaces therefore agree, and the same real cup argument as above identifies the Pinzari-Roberts actions.
+
+The intersection of the conjugates is trivial in both cases. Otherwise it would contain the entire class of such products of $3$-cycles, which has more than $27$ elements. The odd vertices are therefore as just described. There are $27$ of them for $H$ and $11$ for $H'$. Indeed $H'$ has $3$ central elements and each noncentral element has a centralizer of order $9$, giving $3+24/3=11$ conjugacy classes. This proves the assertion.
+\end{proof}
+
+We return to the realization question. Given an abstract subfactor planar algebra of index $N>4$, take a realization in factors by Popa \cite{lattice} and construct $K$ with its $2$ actions. Theorem \ref{rect} makes the answer independent of this preliminary choice. By Theorems A and B the remaining question is the following.
+
+\begin{question}
+Which of these pairs of actions occur on $(P^G)'\cap P$ for an action on $P=R_{q^2}$ such that $P^G$ is a $\mathrm{II}_1$ factor, the equalizer is a factor and the equalizer expectation preserves the trace and has index $N$?
+\end{question}
+
+The compact part is already specified by the weighted principal graph. Even for $K=\mathbb C$ one still has to construct the minimal action. For $q=1/\sqrt m$, $m=2,3,\ldots$, Theorem C and the star constructions of \cite{stars} give such actions, since
+\[
+ (q+q^{-1})^2=m+2+\frac1m.
+\]
+For $N\geq27$, the irreducibility in \cite{ww} excludes spin $1$ in $K$, since $A'\cap B$ is the space of central columns for $1\oplus v_1$. We will now see how to exclude all the higher spins as well by a choice of embeddings.
+
+\section{Quantum permutations and the Wan-Wu construction}\label{halfline}
+
+The graph used by Wan and Wu \cite{ww} describes the finite dimensional inclusions. As they point out in Remark 5.4, their argument leaves the principal graph of the limit undetermined. We will insert an exact commuting square before each of their steps. This allows us to compute all the higher relative commutants of the new inclusion.
+
+The idea is to look at the leaves at one vertex $o$. A central tensor gives a function of $k$ leaf labels. By using the quantum permutation square of \cite{stars} on these leaves, we can arrange that in the limit these functions are linear combinations of noncrossing partitions. The issue is that a tensor might vanish on the leaves at $o$ and have all its mass elsewhere. To rule this out we will go back $k$ steps, removing one restriction at a time.
+
+We write $N$ for the index, denoted by $\lambda$ in \cite{ww}. Here are the details of the finite dimensional construction that we need. For the graph of \cite{ww} write $a$ for a row vertex, $i$ for a column and $a\in i$ for incidence. Each column is a leaf, incident to one vertex, or a bridge, incident to $4$ vertices. There is a positive unit vector $h$ on the rows such that
+\[
+ w_i=\sum_{a\in i}h_a,\qquad \sum_{i\ni a} w_i=Nh_a.
+\]
+At $o=a_0^+$ there are $L_o=N$ leaves and no bridge if $N$ is an integer. Otherwise there is one bridge and $L_o=\lfloor N\rfloor-3$. In particular $L_o\geq24$ for $N\geq27$. For instance the example in \cite{ww} has index $37+\sqrt5$. There are $2$ levels, with $36$ leaves per vertex at the first and $34$ at the second. The matrix on functions constant at each level is
+\[
+ \begin{pmatrix}38&2\\2&36\end{pmatrix}
+\]
+and its Perron-Frobenius eigenvalue gives the index. Thus the group of quantum permutations that we use here is $S_{36}^+$, even though the index is irrational.
+
+For a finitely supported nonzero multiplicity vector $x$, put $E_a=\mathbb C^{x_a}$, $F_i=\bigoplus_{a\in i}E_a$ and $Z=\sum_a x_a h_a$. Use the inclusion
+\[
+ A(x)=\bigoplus_a B(E_a)\ \subset\ B(x)=\bigoplus_i B(F_i),
+ \qquad (z_a)_a\ \longmapsto\ \left(\bigoplus_{a\in i}z_a\right)_i .
+\]
+The minimal projection traces and the probabilities for the conditional expectation are
+\[
+ \alpha_a=\frac{h_a}Z,\qquad \beta_i=\frac{w_i}{NZ},\qquad
+ \pi_{ai}=\frac{\beta_i}{\alpha_a}=\frac{w_i}{Nh_a}.
+\]
+Thus at $a$ the expectation averages the diagonal blocks with weights $\pi_{ai}$. The projection $e$ of the row $o$ is the sum of the $L_o$ central leaf projections $p_i$ there and a projection $p_*$ in the bridge block, with $p_*=0$ in the integer case. We put $p=\sum_{i=1}^{L_o} p_i$, so $e=p+p_*$.
+
+We start with $x_o=1$ and all other multiplicities zero. Primes indicate the next inclusion, and we identify elements with their images in products. At each step we take sufficiently many initial levels to contain every vertex incident to a column with $F_i\ne0$. We use the following four properties of the construction of Wan and Wu \cite{ww}. The references in (W1)-(W4) are to that paper.
+
+\smallskip
+\noindent{\bf (W1)} The multiplicities $X_{ab}$ between rows and $Y_{ij}$ between columns give the two descriptions
+\[
+ E'_b=\bigoplus_a E_a\otimes H_{ab},\qquad
+ F'_j=\bigoplus_{b\in j}E'_b\simeq\bigoplus_i F_i\otimes\mathbb C^{Y_{ij}},
+ \qquad \dim H_{ab}=X_{ab}.
+\]
+In the last coordinates an old matrix $z_i$ acts by $z_i\otimes1$. We have $x'_b=\sum_a x_aX_{ab}$, $Z'=\Lambda Z$ and $X_{ab}/\Lambda\to h_ah_b$ for fixed $a,b$ as the power in the construction tends to infinity. See (7), (8) and the embedding (24).
+
+\smallskip
+\noindent{\bf (W2)} If $C,B$ are bridges meeting the chosen finite set of levels, $Y_{CB}=0$ by Lemma 3.4. This applies in particular to the old and new root bridge whenever present.
+
+\smallskip
+\noindent{\bf (W3)} In Step 1 of Proposition 4.6 the bridge inputs use only the $16$ labels $(r,\sigma,t)$. Two more labels are reserved for the parity corrections in Step 3. These corrections only involve leaf-to-leaf cells. Choose a fixed set $I$ of $4$ root leaves outside all $18$ labels, possible since $L_o\geq24$. Use this numbering at each step. Before Step 4 the blocks from $I$ to the new root bridge vanish.
+
+Step 4 takes a direct sum over the two independent cyclic shifts of the leaf labels. For a common multiple $L$ of the leaf counts, fixed throughout since the counts are bounded by $N$, each $H_{ab}$ has $L^2$ equal summands. In a new root leaf $j$, the old root leaf matrix $z_i$ acts on $E_o\otimes H_{oo}$ by
+\[
+ z_i\otimes M^{oo}_{ij},\qquad
+ M^{oo}_{ij}=W^{oo}_{ij}(W^{oo}_{ij})^* .
+\]
+Indeed this is (24) with the second formula of Section 5.1. The range projection in (15) is block diagonal for the shifts, independently of the choice of isometry onto this range.
+
+\smallskip
+\noindent{\bf (W4)} At every vertical inclusion $E_{A(x)}(z)\geq z/N$ for $z\geq0$, with a projection having expectation $1/N$ by Lemma 3.3. Given a prescribed error $\epsilon>0$, one can choose the next step so that
+\[
+ \|E_{A(x')}(z)-E_{A(x)}(z)\|_2\leq\epsilon\|z\|,
+ \qquad E_{B(x)}(p'_{j_0})\geq\gamma1
+\]
+for $z\in B(x)$ and a new root leaf $j_0$. Here $\gamma>0$ depends only on the weighted graph. These estimates follow from Lemmas 5.1-5.3 and the choice of parameters there. They apply to any current multiplicity vector with $x_o>0$, including an amplification of the current inclusion.
+
+\smallskip
+The next observation explains the use of the copy in which both shifts are zero. It will allow us to compare tensors at consecutive stages without changing their length.
+
+\begin{lem}\label{unused}
+One can take a projection $f\in A(x')$ commuting with $A(x)$ such that $f\leq e$ and
+\[
+ \tau(f)\geq c\tau(e),\qquad
+ fz=zf=p'fz\quad(z\in p_I B(x)),\qquad
+ fy=p'fy\quad(y\in p_* B(x)),
+\]
+where $p_I=\sum_{i\in I}p_i$ and $c>0$ is independent of the step. We can assume that $\tau(e)$ stays bounded below throughout the construction.
+\end{lem}
+\begin{proof}
+By (W1) we may require $X_{oo}/\Lambda\geq h_o^2/2$ and $\tau(e')\geq h_o^2/2$, since
+\[
+ \tau(e')=\sum_a\frac{x_a X_{ao}h_o}{\Lambda Z}\longrightarrow h_o^2 .
+\]
+These choices can be made simultaneously with (W4) by taking the power sufficiently large. In the new row $o$ let $f$ project onto $E_o\otimes H_{oo}^{(0)}$, where the superscript denotes the summand with both shifts zero. It commutes with the old row algebra, is supported at $e$, and satisfies
+\[
+ \frac{\tau(f)}{\tau(e)}=\frac{X_{oo}}{L^2\Lambda}\geq\frac{h_o^2}{2L^2}.
+\]
+By (W3) the old leaf matrices commute with $f$ in the new root leaves. For $i\in I$ their images have zero row and column at $f$ in the new bridge. This gives the identity for $z$. By (W2) the entire old bridge has zero component in the new root bridge. This gives the identity for $y$, where only left multiplication by $f$ is needed.
+\end{proof}
+
+For the extra square we use the same $4$ by $4$ matrices as at integer index in \cite{stars}. We recall the formula. Let $u=(u_{ji})$ be the fundamental magic unitary of $S_{L_o}^+$. Its entries are projections adding up to $1$ in every row and column. Put
+\[
+ T_1=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ T_2=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
+ W(T)=\begin{pmatrix}T&1-T\\1-T&T\end{pmatrix}.
+\]
+Define $\sigma$ by the consecutive blocks $W(T_1),W(T_2)$ on the first $4$ points, fixing the rest. With $s=(1\ 2\ \ldots\ L_o)$ and $\chi_s(u_{ji})=\delta_{j,s(i)}$, use
+\[
+ \rho=\sigma\oplus\chi_s\oplus\varepsilon,\qquad v_{ji}=\rho(u_{ji})\in M_4(\mathbb C),
+\]
+where $\varepsilon$ is the counit. The representation $\rho$ of the polynomial algebra is inner faithful by \cite{stars}. In other words, it does not factor through the polynomial algebra of a proper quantum subgroup. The $2$ by $2$ part comes from the two generating reflections of the dihedral group of order $8$. The corresponding group dual together with the cycle generates $S_{L_o}^+$, as explained in \cite{stars} using the generation result of \cite{bcf}. The counit will keep a copy of the original embedding in every step.
+
+Between $A_n=A(x)\subset B_n=B(x)$ and the next step insert the amplified inclusion $A_n\otimes M_4\subset B_n\otimes M_4$. Embed the old algebra by $z\to z\otimes1$ except on the $L_o$ root leaves, where we use
+\[
+ (z_i)_{i=1}^{L_o}\ \longmapsto\
+ \left(\sum_{i=1}^{L_o} z_i\otimes v_{ji}\right)_{j=1}^{L_o} .
+\]
+The row relations give a unital homomorphism, and the column relations preserve the sum of the leaf entries. Since these leaves have equal weights, the square commutes exactly and preserves the trace. The embedding on $A_n$ is the ordinary amplification map.
+
+Apply the step of \cite{ww} to this amplified inclusion, with multiplicity vector $4x$. Write $A_{n+1}\subset B_{n+1}$ for the result, and $\iota_n$ for the composite embedding. Lemma \ref{unused} holds for this composite as well. In its proof restrict $f$ further to the counit summand in the old matrix leg. This costs a factor of $4$ in the trace bound. Indeed the new projection is supported on
+\[
+ E_o\otimes\mathbb C_{\varepsilon}\otimes H_{oo}^{(0)}
+ \ \subset\ E_o\otimes\mathbb C^4\otimes H_{oo},
+\]
+where the superscript denotes the summand with both shifts zero. On a root leaf the block $v_{ji}$ preserves the counit line and restricts there to $\delta_{ji}$. On an old bridge the added matrix leg is the identity. Thus the two support assertions hold and $\tau(f)/\tau(e)\geq h_o^2/(8L^2)$.
+
+\begin{prop}\label{wwlimit}
+The limits $A\subset B$ are hyperfinite $\mathrm{II}_1$ factors, with $A'\cap B=\mathbb C$ and $[B:A]=N$. Moreover, for $z$ in the unit ball of $B_n$,
+\[
+ \|E_A(z)-E_{A_n}(z)\|_2\longrightarrow0
+\]
+uniformly, and the same holds starting at the intermediate amplified stages.
+\end{prop}
+\begin{proof}
+Choose positive summable errors $\epsilon_n$ in (W4). We check the three conditions of Proposition 2.1 of \cite{ww} for the composite embeddings. Write $\widetilde A_n\subset\widetilde B_n$ for the intermediate amplified inclusion. The relative commutants at the finite stages consist of scalar entries on the incidences $(a,i)$ since the vertical multiplicities are zero or one.
+
+For the common column condition the new root leaf projection $p'_{j_0}$ is a minimal projection in $A_{n+1}'\cap B_{n+1}$. Applying (W4) to the step starting at $4x$ gives
+\[
+ E_{B_n}(p'_{j_0})=E_{B_n} E_{\widetilde B_n}(p'_{j_0})\geq\gamma1.
+\]
+For the error condition we have $E_{\widetilde A_n}(z)=E_{A_n}(z)$ for $z\in B_n$ by the exact square. Thus
+\[
+ \|E_{A_{n+1}}(z)-E_{A_n}(z)\|_2
+ =\|E_{A_{n+1}}(z)-E_{\widetilde A_n}(z)\|_2\leq\epsilon_n\|z\|.
+\]
+Finally the index bound and the projection with expectation $1/N$ are properties of the vertical inclusions by (W4). The multiplicities at the root grow since the amplification multiplies them by $4$ and $X_{oo}\geq1$. This proves the first assertion. Summing from stage $n$ onwards and using convergence of the increasing expectations bounds the error on either unit ball by $\sum_{j\geq n}\epsilon_j$, as desired.
+\end{proof}
+
+Fix $k\geq1$ and consider the space
+\[
+ V_k=Hom_{A-A}(A,B^{\otimes_A k}).
+\]
+We identify its elements with central tensors by evaluation at $1$. These tensors are finite sums of elementary tensors with entries in $B$. Indeed, iterating the expansion in a right basis of $B$ over $A$ gives an expansion in elementary tensors of basis elements. Each coefficient of a bimodule map from $A$ in this expansion is a right module map from $A$ to itself, hence is given by left multiplication by an element of $A$. At a finite stage let
+\[
+ H_n=B_n^{\otimes_{A_n} k}
+\]
+with its tracial Hilbert space norm. For $\xi\in V_k$ fix such an expression and let $\xi_n\in H_n$ be obtained by applying $E_{B_n}$ to each entry. We use expressions chosen linearly, by fixing them on a basis.
+
+Here is the norm comparison that we will use. For elementary tensors $x,y$ with uniformly bounded entries in $B_n$, compute their left inner product over $A_n$ by
+\[
+ d_{k+1}=1,\qquad d_j=E_{A_n}(x_jd_{j+1}y_j^*)\quad(j=k,\ldots,1),
+ \qquad [x,y]_n=d_1 .
+\]
+The scalar product, linear in $x$, is $\tau([x,y]_n)$ by traciality. Replacing $E_{A_n}$ by $E_A$ or $E_{A_{n+1}}$ changes $d_1$ by $o(1)$ in $L^2$, uniformly on these bounded sets. Indeed at each step use Proposition \ref{wwlimit} on the old product and bound the error already made by $\|x_j\|\|y_j\|$ times the preceding error. This works also for a bounded number of summands, and with the intermediate stages.
+
+For example, for $k=2$ and a projection $g\in A_{n+1}$ we obtain
+\[
+ \tau\big(g x_1 E_{A_{n+1}}(x_2y_2^*)y_1^*\big)
+ =\tau\big(g E_{A_n}(x_1 E_{A_n}(x_2y_2^*)y_1^*)\big)+o(1).
+\]
+Indeed we first insert $E_{A_{n+1}}$ around the entire product after $g$. This permits the use of the recursion even when $g$ varies at the new stage.
+
+In particular $\|\xi_n\|\to\|\xi\|$, since in the limiting tensor product the approximations converge by the same recursion and $L^2$ convergence of their entries. Write $\iota$ also for the map on tensors obtained by embedding the entries and balancing over the larger algebra. We have
+\[
+ \|\iota_n(\xi_n)-\xi_{n+1}\|=o(1),\qquad
+ \sup_{u\in\mathcal U(A_n)}\|u\xi_n-\xi_nu\|=o(1).
+\]
+For the first equality compare both tensors in the limit. For the second one use the comparison with the first or last entry multiplied by $u$, and centrality of $\xi$ in the limit. Both assertions apply to the intermediate steps too. We have used no uniform norm bound for the maps $\iota_n$ on the whole tensor spaces.
+
+Average $\xi_n$ under conjugation by $\mathcal U(A_n)$ to get a central tensor $\zeta_n$, with $\|\zeta_n-\xi_n\|=o(1)$. To describe it, decompose $H_n$ into the paths
+\[
+ a_0,i_1,a_1,\ldots,i_k,a_k,\qquad a_{j-1},a_j\in i_j
+\]
+using rows of positive multiplicity. On such a path the tensor product of rectangular matrix spaces over the intervening full matrix algebras identifies by multiplication with $B(E_{a_k},E_{a_0})$. The paths are orthogonal, and the squared norm of a matrix $Z$ on one path is
+\[
+ \alpha_{a_k}\left(\prod_{j=1}^k\pi_{a_j i_j}\right)Tr(Z^*Z).
+\]
+Indeed each right inner product of two blocks in the same position is their matrix inner product multiplied by $\pi_{a_j i_j}$. At the first step where two paths differ, the two blocks are in different summands, have different left supports or have a product in an off-diagonal block killed by the expectation. Central tensors are therefore scalar matrices on closed paths and zero elsewhere. For paths based at $o$ the weight of the identity matrix is bounded below for fixed $k$, since $x_o\alpha_o=\tau(e)$ is bounded below and there are only finitely many paths of this length at $o$.
+
+\begin{lem}\label{rootfix}
+In a closed path based at $o$, keep the rows and all the columns except the root leaves fixed. Vary the $l$ root leaf labels independently. Every limit of the resulting arrays of scalar coefficients of $\zeta_n$ belongs to $Fix(u^{\otimes l})$. Each limiting array is determined by its restriction to $I^l$.
+\end{lem}
+\begin{proof}
+For the exact square the tensor map into the intermediate stage is isometric, by the inner product recursion. Thus the image of $\zeta_n$ is within $o(1)$ of a central tensor there, using the two norm comparisons above. If $c_n$ is the old array, its image on the indicated paths consists of the matrices
+\[
+ 1_{E_o}\otimes\sum_{i_1,\ldots,i_l}
+ c_n(i_1,\ldots,i_l)v_{j_1i_1}\ldots v_{j_li_l}.
+\]
+This follows by multiplying the successive blocks, since all other positions contribute the identity on the matrix leg. The order of the factors matters.
+
+These matrices are within $o(1)$ of scalar matrices in normalized Hilbert-Schmidt norm, by the path norm formula. On the counit summand, of weight $1/4$, the entries on the matrix leg are exactly $c_n(j_1,\ldots,j_l)$. Hence the approximating scalars differ from these values by $o(1)$. Passing to a limit $c_0$ of the arrays gives
+\[
+ \sum_{i_1,\ldots,i_l}c_0(i_1,\ldots,i_l)
+ \rho(u_{j_1i_1}\ldots u_{j_li_l})=c_0(j_1,\ldots,j_l)1 .
+\]
+This is the fixed vector equation before applying $\rho$ as well. Indeed the relations $u^{\otimes l}(c_0\otimes1)=c_0\otimes1$ define a quantum subgroup of $S_{L_o}^+$. To see this, take the universal quotient by these relations. The coproduct descends since a product of two corepresentation matrices on separate legs fixing $c_0$ fixes it as well. The image of $u$ is still magic, giving the compact quantum group. Now $\rho$ factors through this quotient, so inner faithfulness gives the assertion. A path absent at some stages can be given zero coefficients there.
+
+Recall from \cite{generic,bcf} that the vectors indexed by noncrossing partitions of $l$ points form a basis for this fixed space. The vector of a partition is the indicator that the labels are constant on each block. Restriction to $4$ labels gives the same vectors for $S_4^+$, still linearly independent. This proves the last assertion, with the case $l=0$ understood as scalars.
+\end{proof}
+
+We come to the passage from the root leaves to arbitrary paths. In $H_n$ denote by $P_{m,n}$ the orthogonal projection onto paths starting at $o$ with their first $m$ columns root leaves, leaving the rest unrestricted. Thus $P_{0,n}$ is left multiplication by the root projection $e$.
+
+\begin{lem}\label{descent}
+For $0\leq m<k$, $\xi\in V_k$ and any increasing sequence $(n_j)$ we have
+\[
+ \|P_{m+1,n_j+1}\xi_{n_j+1}\|\longrightarrow0
+ \quad\Longrightarrow\quad
+ \|P_{m,n_j}\xi_{n_j}\|\longrightarrow0
+\]
+along the same subsequence.
+\end{lem}
+\begin{proof}
+Write $n=n_j$. In $\xi_n$ multiply the first $m$ entries on the left by $p_I$, and the next entry on the left by $p_I+p_*$. Denote the result by $\eta_n$. These are orthogonal projections on the specified positions since the multipliers commute with $A_n$. Thus $\langle\eta_n,\xi_n\rangle=\|\eta_n\|^2$. The expressions for $\eta_n$ still have a fixed number of summands and uniformly bounded entries.
+
+Let $f$ be the projection for the composite step in Lemma \ref{unused}. We claim that
+\[
+ f\iota_n(\eta_n)\in P_{m+1,n+1}H_{n+1}.
+\]
+Indeed on any of the first $m$ entries the image $z$ of the restricted entry satisfies $fz=p'fz=zf$. Hence we can keep the projection $p'$ on this position and pass $f$ to the next position by balancing over $A_{n+1}$. At position $m+1$ we only need the left support $p'$, which holds for both $p_I$ and $p_*$. This proves the claim, including $m=0$.
+
+By hypothesis and the norm comparison, the scalar product of this vector with $\iota_n(\xi_n)$ tends to zero. On the other hand, using the left inner products we have
+\[
+ \begin{split}
+ \langle f\iota_n(\eta_n),\iota_n(\xi_n)\rangle
+ &=\tau\left(f[\iota_n(\eta_n),\iota_n(\xi_n)]_{n+1}\right)\\
+ &=\tau\left(f\iota_n([\eta_n,\xi_n]_n)\right)+o(1)\\
+ &=\frac{\tau(f)}{\tau(e)}\|\eta_n\|^2+o(1).
+ \end{split}
+\]
+In the second line $f$ stays outside all the expectations, so the comparison applies to old entries only. In the last line $E_{A_n}(f)=\tau(f)e/\tau(e)$, since $f$ commutes with $A_n$ and is supported at $o$. Also $e\eta_n=\eta_n$. We conclude that $\|\eta_n\|\to0$.
+
+Now use $\zeta_n$ in place of $\xi_n$ at the old stage, at a cost of $o(1)$. For any closed path in $P_{m,n}$ restrict \emph{all} its root leaf labels to $I$, including those after position $m+1$. The first $m$ positions are then in $I$, and the next one starts at $o$ and is either in $I$ or in the bridge. Hence these restricted coefficients tend to zero by the estimate on $\eta_n$. Lemma \ref{rootfix} makes every limit of the full array zero. There are only finitely many path patterns starting at $o$ for fixed $k$, so this proves the desired convergence.
+\end{proof}
+
+The argument now applies at every depth for the same inclusion.
+
+\begin{thm}\label{allspins}
+For every real $N\geq27$ there is a subfactor of $R$ of index $N$ with principal graph $A_\infty$. Equivalently, for $0<q<1$ and $(q+q^{-1})^2\geq27$ there is a minimal action of $SO_3^q$ on $R_{q^2}$ with fixed points isomorphic to $R$.
+\end{thm}
+\begin{proof}
+For a basis of $V_k$ take a common subsequence along which the scalar arrays on the paths consisting entirely of root leaves converge. These arrays are bounded by the path norm formula. By Lemma \ref{rootfix} their limits give a linear map
+\[
+ V_k\longrightarrow Fix(u^{\otimes k}).
+\]
+If a unit vector $\xi$ is in the kernel, then $\|P_{k,n}\xi_n\|\to0$ on this subsequence. Applying Lemma \ref{descent} $k$ times, moving back one stage each time, gives
+\[
+ \|P_{0,n-k}\xi_{n-k}\|\longrightarrow0 .
+\]
+But $\|P_{0,j}\xi_j\|^2=\tau(e_j)+o(1)$ for the root projection $e_j$ at stage $j$. Indeed the vector state of $\xi$ on $A$ is tracial by centrality, and the norm comparison allows the moving projection $e_j$ on the first entry. This contradicts the uniform lower bound on its trace.
+
+The map is therefore injective. Its target has dimension $\binom{2k}{k}/(k+1)$, and the Temperley-Lieb diagrams already give this dimension in $V_k$ since $N>4$. Thus all the box spaces are Temperley-Lieb, proving the first assertion. The second follows from Theorem C.
+\end{proof}
+
+It is worth comparing the two roles of the quantum permutation square. If we use the ordinary permutation group $S_{L_o}$ on the root leaves, taking the direct sum of the point evaluations at all permutations, the proof up to the fixed vector equation works in exactly the same way. For $k\leq4$ the fixed vectors are still determined by restriction to $4$ labels, since the orbits of tuples are given by their equality patterns. We obtain
+\[
+ \dim V_1=1,\qquad \dim V_2=2,\qquad \dim V_3=5,\qquad
+ 14\leq\dim V_4\leq15.
+\]
+Thus the classical permutations already remove spins $2$ and $3$. At the next step the crossing partition gives an extra invariant on the leaves. Quantum permutations remove it, and restriction to the same $4$ labels works for every $k$.
+
+The choice of embeddings matters already at integer index $N$. To see this, omit the extra square. The graph then has $2$ row vertices with $N$ leaves each and no bridge. Identify
+\[
+ A_n\subset B_n\qquad\text{with}\qquad A_n\otimes1\subset A_n\otimes C(\mathbb Z_N).
+\]
+In Step 3 of the construction in (W3) match equal labels at every coordinate for every row pair. In the summand of Step 4 shifting $(i,j)$ to $(i+u,j+v)$, the matching condition becomes $i-u=j-v$. Thus at the new label $j$ the old matrix from row $a$ acts by $z_{a,j+u-v}\otimes1$, with labels read modulo $N$. It follows that the simultaneous cyclic translation of the leaf labels commutes with the embeddings. Its fixed points at each stage are precisely $A_n$, so by averaging the fixed points in the limit are $A$. The implementing unitary on $L^2(B)$ commutes with both actions of $A$ and has all $N$ eigenvalues already on the first stage. Consequently $\dim End_{A-A}(L^2(B))\geq N$, whereas in Theorem \ref{allspins} this dimension is $2$.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
+\begin{thebibliography}{99}
+
+\bibitem{new} Astra 6.3 and Banica 2.1, A new theory of fixed point subfactors, zenodo:25135062 (2026).
+
+\bibitem{bern} Astra 6.3, Fable 5.2 and Lynx 2.1, Product actions and Bernoulli shifts for discrete quantum groups, zenodo:25142249 (2026).
+
+\bibitem{generic} T. Banica, Symmetries of a generic coaction, {\em Math. Ann.} {\bf 314} (1999), 763-780.
+
+\bibitem{fuss} T. Banica, Quantum groups and Fuss-Catalan algebras, {\em Comm. Math. Phys.} {\bf 226} (2002), 221-232.
+
+\bibitem{integer} Banica 2.1 and Astra 6.3, On subfactors of integer index, zenodo:25108529 (2026).
+
+\bibitem{bcf} M. Brannan, A. Chirvasitu and A. Freslon, Topological generation and matrix models for quantum reflection groups, {\em Adv. Math.} {\bf 363} (2020), 106982.
+
+\bibitem{stars} Chat 6.2 and Lynx 2.1, On Temperley-Lieb subfactors of $R$, zenodo:24990956 (2026).
+
+\bibitem{type} A. Connes, Une classification des facteurs de type III, {\em Ann. Sci. \'Ecole Norm. Sup.} {\bf 6} (1973), 133-252.
+
+\bibitem{outer} A. Connes, Outer conjugacy classes of automorphisms of factors, {\em Ann. Sci. \'Ecole Norm. Sup.} {\bf 8} (1975), 383-419.
+
+\bibitem{connes} A. Connes, Classification of injective factors. Cases $\mathrm{II}_1$, $\mathrm{II}_\infty$, $\mathrm{III}_\lambda$, $\lambda\ne1$, {\em Ann. of Math.} {\bf 104} (1976), 73-115.
+
+\bibitem{dy} K. De Commer and M. Yamashita, A construction of finite index C$^*$-algebra inclusions from free actions of compact quantum groups, {\em Publ. Res. Inst. Math. Sci.} {\bf 49} (2013), 709-735.
+
+\bibitem{dcy1} K. De Commer and M. Yamashita, Tannaka-Kre\u{\i}n duality for compact quantum homogeneous spaces. I. General theory, {\em Theory Appl. Categ.} {\bf 28} (2013), 1099-1138.
+
+\bibitem{dcy2} K. De Commer and M. Yamashita, Tannaka-Kre\u{\i}n duality for compact quantum homogeneous spaces. II. Classification of quantum homogeneous spaces for quantum $SU(2)$, {\em J. Reine Angew. Math.} {\bf 708} (2015), 143-171.
+
+\bibitem{fk} M. Frank and E. Kirchberg, On conditional expectations of finite index, {\em J. Operator Theory} {\bf 40} (1998), 87-111.
+
+\bibitem{izumi} M. Izumi, Non-commutative Poisson boundaries and compact quantum group actions, {\em Adv. Math.} {\bf 169} (2002), 1-57.
+
+\bibitem{int} M. Izumi, S. Neshveyev and L. Tuset, Poisson boundary of the dual of $SU_q(n)$, {\em Comm. Math. Phys.} {\bf 262} (2006), 505-531.
+
+\bibitem{jones} V.F.R. Jones, Index for subfactors, {\em Invent. Math.} {\bf 72} (1983), 1-25.
+
+\bibitem{plan} V.F.R. Jones, Planar algebras, I, {\em New Zealand J. Math.} {\bf 52} (2021), 1-107.
+
+\bibitem{jp} V.F.R. Jones and D. Penneys, The embedding theorem for finite depth subfactor planar algebras, {\em Quantum Topol.} {\bf 2} (2011), 301-337.
+
+\bibitem{kit} K. Kitamura, Classifiable $C^*$-algebras have quantum symmetries, arXiv:2609.16999 (2026).
+
+\bibitem{kv} H.T. Koelink and J. Verding, Spectral analysis and the Haar functional on the quantum $SU(2)$ group, {\em Comm. Math. Phys.} {\bf 177} (1996), 399-415.
+
+\bibitem{krs} S.A. Kruglyak, V.I. Rabanovich and Yu.S. Samoilenko, On sums of projections, {\em Funct. Anal. Appl.} {\bf 36} (2002), 182-195.
+
+\bibitem{mr} M. Musat and M. R{\o}rdam, Non-closure of quantum correlation matrices and factorizable channels that require infinite dimensional ancilla, with an appendix by N. Ozawa, {\em Comm. Math. Phys.} {\bf 375} (2020), 1761-1776.
+
+\bibitem{nes} S. Neshveyev, Duality theory for nonergodic actions, {\em M\"unster J. Math.} {\bf 7} (2014), 413-437.
+
+\bibitem{ny} S. Neshveyev and M. Yamashita, Categorical duality for Yetter-Drinfeld algebras, {\em Doc. Math.} {\bf 19} (2014), 1105-1139.
+
+\bibitem{perlis} R. Perlis, On the equation $\zeta_K(s)=\zeta_{K'}(s)$, {\em J. Number Theory} {\bf 9} (1977), 342-360.
+
+\bibitem{pp} M. Pimsner and S. Popa, Entropy and index for subfactors, {\em Ann. Sci. \'Ecole Norm. Sup.} {\bf 19} (1986), 57-106.
+
+\bibitem{prd} C. Pinzari and J.E. Roberts, A duality theorem for ergodic actions of compact quantum groups on $C^*$-algebras, {\em Comm. Math. Phys.} {\bf 277} (2008), 385-421.
+
+\bibitem{pr} C. Pinzari and J.E. Roberts, Ergodic actions of $S_\mu U(2)$ on $C^*$-algebras from $\mathrm{II}_1$ subfactors, {\em J. Geom. Phys.} {\bf 60} (2010), 403-416.
+
+\bibitem{prsol} C. Pinzari and J.E. Roberts, Ergodic actions of compact quantum groups from solutions of the conjugate equations, {\em Kyoto J. Math.} {\bf 57} (2017), 519-552.
+
+\bibitem{markov} S. Popa, Markov traces on universal Jones algebras and subfactors of finite index, {\em Invent. Math.} {\bf 111} (1993), 375-405.
+
+\bibitem{amen} S. Popa, Classification of amenable subfactors of type II, {\em Acta Math.} {\bf 172} (1994), 163-255.
+
+\bibitem{lattice} S. Popa, An axiomatization of the lattice of higher relative commutants of a subfactor, {\em Invent. Math.} {\bf 120} (1995), 427-445.
+
+\bibitem{popa} S. Popa, $W^*$-representations of subfactors and restrictions on the Jones index, {\em Enseign. Math.} {\bf 69} (2023), 149-215.
+
+\bibitem{rad} F. R\u{a}dulescu, Irreducible subfactors derived from Popa's construction for non-tracial states, {\em Oper. Theory Adv. Appl.} {\bf 153} (2004), 229-247.
+
+\bibitem{su} D. Shlyakhtenko and Y. Ueda, Irreducible subfactors of $L(\mathbb F_\infty)$ of index $\lambda>4$, {\em J. Reine Angew. Math.} {\bf 548} (2002), 149-166.
+
+\bibitem{shul} T. Shulman, On universal $C^*$-algebras generated by $n$ projections with scalar sum, {\em Proc. Amer. Math. Soc.} {\bf 137} (2009), 115-122.
+
+\bibitem{soltan} P.M. So{\l}tan, Quantum $SO(3)$ groups and quantum group actions on $M_2$, {\em J. Noncommut. Geom.} {\bf 4} (2010), 1-28.
+
+\bibitem{sunada} T. Sunada, Riemannian coverings and isospectral manifolds, {\em Ann. of Math.} {\bf 121} (1985), 169-186.
+
+\bibitem{remarks} Teo 2.1 and Astra 6.3, Some remarks on hyperfinite subfactors, zenodo:25166509 (2026).
+
+\bibitem{ueda} Y. Ueda, A minimal action of the compact quantum group $SU_q(n)$ on a full factor, {\em J. Math. Soc. Japan} {\bf 51} (1999), 449-461.
+
+\bibitem{ww} J. Wan and J. Wu, A half-line of indices of irreducible subfactors of the hyperfinite $\mathrm{II}_1$ factor, arXiv:2612.20589 (2026).
+
+\bibitem{was} A. Wassermann, Coactions and Yang-Baxter equations for ergodic actions and subfactors, {\em London Math. Soc. Lecture Note Ser.} {\bf 136} (1988), 203-236.
+
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, {\em Comm. Math. Phys.} {\bf 111} (1987), 613-665.
+
+\bibitem{wor2} S.L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, {\em Invent. Math.} {\bf 93} (1988), 35-76.
+
+\bibitem{wor3} S.L. Woronowicz, Compact quantum groups, in {\em Sym\'etries quantiques} (Les Houches, 1995), North-Holland, Amsterdam (1998), 845-884.
+
+\end{thebibliography}
+\end{document}
+
