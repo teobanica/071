@@ -1,8 +1,6 @@
 {
   "title": "The Pinzari-Roberts construction and type III factors",
-  "description": "<p>Preprint (38 pages, PDF and LaTeX source).</p><p>We show that every subfactor of index N = (q + q<sup>-1</sup>)<sup>2</sup> &gt; 4, with 0 &lt; q &lt; 1, comes from a unique action of SO<sub>3</sub><sup>q</sup> with the prescribed expectation. The algebra carrying the action is a factor of type III<sub>q<sup>2</sup></sub> and is injective precisely when the original factors are hyperfinite. Minimal actions correspond to Temperley-Lieb subfactors.</p><p>By inserting quantum permutations in the Wan-Wu construction we obtain such subfactors of the hyperfinite II<sub>1</sub> factor at every index N &#8805; 27. We characterize a locally trivial extension by a single projection relation and compute the distance to the subfactor by a commutator.</p><p>The induced action on the relative commutant of the fixed points determines the Pinzari-Roberts action, whose graph we compute. At the endpoints of the interval of Kruglyak, Rabanovich and Samoilenko the universal algebra of
-    
-  
+  "description": "<p>Preprint (38 pages, PDF and LaTeX source).</p><p>We reconstruct every II<sub>1</sub> subfactor of index N = (q + q<sup>-1</sup>)<sup>2</sup> &gt; 4, with 0 &lt; q &lt; 1, from an action of SO<sub>3</sub><sup>q</sup> on a factor of type III<sub>q<sup>2</sup></sub>. The action is unique up to conjugacy with the prescribed expectation. We recover the Pinzari-Roberts action and compute its graph.</p><p>By inserting quantum permutations in the Wan-Wu construction we obtain Temperley-Lieb subfactors of the hyperfinite II<sub>1</sub> factor at every real index N &#8805; 27.</p>",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
